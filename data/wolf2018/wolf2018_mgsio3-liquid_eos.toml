@@ -12,7 +12,6 @@ type = "fit"
 cold_type = "Vinet"
 thermal_exist = true
 thermal_type = "RTpress"
-reference_temperature = 3000.0
 gruneisen_type = "finite-strain reference-adiabat model of Stixrude & Lithgow-Bertelloni 2005"
 
 [validity]
@@ -60,37 +59,22 @@ db_4 = 1399037.315788
 b_units = "J/mol MgSiO3"
 b_definition = "b(V) = sum_n b_n * (V/V0 - 1)^n"
 
-[model]
+n_atoms = 5
+
+[equations]
 reference_isotherm = "Vinet, paper Eq. 6"
 reference_adiabat = "finite-strain gamma model, paper Eq. 7 and Appendix A"
 thermal_energy = "generalized Rosenfeld-Tarazona perturbation, paper Eqs. 8-12"
 pressure = "thermodynamically consistent derivative of Helmholtz free energy, paper Eqs. 13-14"
-n_atoms_per_formula_unit = 5
 
 [validation]
 status = "independent comparison, not fitting domain"
 notes = "The S11 RTpress fit reproduces its MD training data with average residuals of about 0.6 GPa, 0.1 Angstrom^3/atom, and 6 meV/atom. The authors also compare predicted MgSiO3-glass Hugoniot densities and temperatures with shock experiments; the terrestrial-mantle region is described approximately as 50-150 GPa and 3000-6000 K."
 
-[implementation.magrathea]
-status = "implementation conversion checked against supplied EOSlist.cpp"
-eqntype = 10
-V_0_reported_by_magrathea = 38.99
-V_0_reported_unit = "cm^3/mol"
-K_0_reported_by_magrathea = 13.2
-K_0_reported_unit = "GPa"
-K_0_prime_reported_by_magrathea = 8.238
-gamma_0_reported_by_magrathea = 0.1899
-m_rt_reported_by_magrathea = 0.6
-gamma_0_prime_reported_by_magrathea = -1.94
-T_0_reported_by_magrathea = 3000.0
-b_reported_by_magrathea = [4.738e12, 2.97e12, 6.32e12, -1.4e13, -2.0e13]
-b_reported_unit = "erg/mol"
-notes = "MAGRATHEA uses the S11 parameter set and rounds the per-atom-to-molar b conversions. It omits E0 because its planetary-structure pressure-density-temperature use does not require the absolute simulation energy offset."
-
-[software]
+[source]
 name = "xmeos (Xtal-Melt EOS)"
-repository = "https://github.com/aswolf/xmeos"
-status = "author-reported open-source analysis/fitting implementation; repository availability should be rechecked by a human curator"
+github_link = "https://github.com/aswolf/xmeos"
+notes = "author-reported open-source analysis/fitting implementation; repository availability should be rechecked by a human curator"
 
 [other]
 notes = "Only the preferred/high-resolution S11 fit is curated as the MAGRATHEA-linked EOS. Table 1 also reports a dK09 fit to de Koker & Stixrude 2009 FPMD data; it is retained as an omitted alternative rather than a separate PEARL EOS because it is an alternate calibration of the same RTpress formulation. The authors favor fixed m=0.6 and show that freeing m gives negligible fit improvement."

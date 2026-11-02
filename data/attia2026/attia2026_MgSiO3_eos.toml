@@ -12,7 +12,6 @@ method = ["experimental compilation", "DFT", "AIMD", "tabulated"]
 [description]
 type = "tabulated"
 thermal_exist = true
-reference_temperature = 300  # nominal; per-phase reference states are set at the triple point (see notes)
 
 [validity]
 # Domain of the released PALEOS MgSiO3 table (150 points per decade).
@@ -26,6 +25,7 @@ min_rho = 1162    # kg/m^3
 max_rho = 68240   # kg/m^3
 
 [parameters]
+T_0 = 300  # nominal; per-phase reference states are set at the triple point (see notes)
 # Tabulated EoS; no closed-form parameter set. Per-phase parameters are the
 # single-source entries: sokolova2022, wolf2015, sakai2016, luodeng2025.
 

@@ -5,18 +5,18 @@
 unique_id = "template2026"  # Source identifier linking source, EOS, and thermo files. | Unit: — | Required: yes
 
 [science]
-# Allowed parameter names:
-#   composition_details
-#   mixture
-#   space_group
-#   type
 material = "iron"  # Material name. | Unit: — | Required: yes
 alt_name = ["metallic iron"]  # Alternative material names. | Unit: — | Required: no
 formula = "Fe"  # Chemical formula. | Unit: — | Required: yes
+mixture = true  # The chemical formula is that of a free mixture, as opposed to a specific molecule/phase. | Unit: — | Required: no
+physical_state = "solid"  # Physical state of the material. | Unit: — | Required: no
 phase = "olivine"  # Material phase name. | Unit: — | Required: no
 crystal = "hcp"  # Crystal structure. | Unit: — | Required: no
-method = "DAC"  # Experimental or computational method. | Unit: — | Required: no
-physical_state = "solid"  # Physical state of the material. | Unit: — | Required: no
+space_group = "Pbcn"  # Complete description of the internal symmetry of the crystal. | Unit: — | Required: no
+mineral = "olivine"  # Mineral from which the sample was obtained. | Unit: — | Required: no
+type = "experimental"  # Experimental or computational method. | Unit: — | Required: no
+method = "DAC"  # Details of the experimental or computational method employed. | Unit: — | Required: no
+notes = "The chemical formula is in weight percent."  # Any notes about the scientific description of the EOS. | Unit: — | Required: no
 
 [validity]
 # Allowed parameter names:
@@ -44,16 +44,21 @@ notes = ""  # Additional notes about the thermodynamic dataset. | Unit: — | Re
 #   column_order
 #   conversion_script
 #   data_status
+#   delimiter
 #   missing_value
+#   phase_assignment_status
 #   raw_file
 #   row_count
 #   row_order
+#   row_selection
 #   source_file
 #   source_location
 #   source_product
+#   standardized_file
 #   status
 #   temperature_column_included
 #   temperature_condition
+#   type
 
 [columns]
 # Allowed parameter names:
@@ -117,26 +122,6 @@ notes = ""  # Additional notes about the thermodynamic dataset. | Unit: — | Re
 #   unit_cell_Z_status
 #   volume
 #   volume_conversion
-
-[dataset]
-# Allowed parameter names:
-#   column_order
-#   conversion_script
-#   phase_assignment_status
-#   raw_file
-#   row_count
-#   row_selection
-#   source_location
-#   standardized_file
-#   temperature_column_included
-#   temperature_condition
-#   type
-
-[derived]
-# Allowed parameter names:
-#   V
-#   molar_mass
-#   rho
 
 [uncertainty]
 # Allowed parameter names:

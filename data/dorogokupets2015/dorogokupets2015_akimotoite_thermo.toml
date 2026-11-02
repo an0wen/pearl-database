@@ -23,10 +23,9 @@ max_t = 2000
 min_rho = 3478.99975053
 max_rho = 4114.62959739
 
-[derived]
-V = "V = x * V_0, using Table 1 V_0"
-rho = "rho = molar_mass / V"
-molar_mass = 0.1003887
 
 [other]
 notes = "The source table also prints a comparison DeltaG** from Holland & Powell (2011) for Tables 3-7. That secondary comparison column is omitted. The retained g column is the authors' DeltaG*."
+
+[conversion]
+molar_mass = 0.1003887

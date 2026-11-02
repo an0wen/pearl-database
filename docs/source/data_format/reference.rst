@@ -569,7 +569,7 @@ validity
 description
 ~~~~~~~~~~~
 
-Description of the EOS in terms of type and methodology. A few fields are provided, but a full list is given at the end of this section.
+Description of the EOS in terms of type and methodology.
 
 .. list-table::
    :header-rows: 1
@@ -605,12 +605,18 @@ Description of the EOS in terms of type and methodology. A few fields are provid
      - —
      - No
      - ``"debye"``
-   * - ``reference_temperature``
-     - Reference temperature of the cold curve.
-     - float
-     - K
+   * - ``gruneisen_type``
+     - Type of equation used for the Gruneisen parameter.
+     - string
+     - —
      - No
-     - ``300.0``
+     - ``"constant"``
+   * - ``notes``
+     - Thermal model; applicable when thermal_exist is true.
+     - string
+     - —
+     - No
+     - ``"debye"``
 
 validation
 ~~~~~~~~~~
@@ -699,12 +705,23 @@ Allowed parameter names (case-sensitive):
 * ``V_0_O``
 * ``V_0_basis``
 * ``V_0_cell``
+* ``V_0_cell_angstrom3``
 * ``V_0_status``
 * ``V_2500``
+* ``V_2500_cell_angstrom3``
 * ``V_e``
 * ``V_gamma_ref``
+* ``V_gamma_ref_cell_angstrom3``
 * ``V_p``
+* ``V_0_angstrom3_per_atom``
+* ``phi_0_eV_per_atom``
+* ``V_p_angstrom3_per_atom``
+* ``A_A_angstrom_minus3``
+* ``A_B_angstrom_minus3``
+* ``A_1_angstrom_minus3``
+* ``V_e_angstrom3_per_atom``
 * ``Z``
+* ``Z_formula_units_per_cell``
 * ``Z_status``
 * ``a``
 * ``a_0``
@@ -764,11 +781,19 @@ Allowed parameter names (case-sensitive):
 * ``m_status``
 * ``n_atoms``
 * ``n_atoms_status``
+* ``molar_mass``
+* ``molar_mass_status``
 * ``phi_0``
 * ``pressure_shift``
 * ``q``
 * ``q_debye``
 * ``rho_0``
+* ``thermal_expansion_at_0_gpa_a``
+* ``thermal_expansion_at_0_gpa_b``
+* ``thermal_expansion_at_0_gpa_c``
+* ``thermal_expansion_at_130_gpa_a``
+* ``thermal_expansion_at_130_gpa_b``
+* ``thermal_expansion_at_130_gpa_c``
 * ``theta_0``
 * ``theta_01``
 * ``theta_02``
@@ -780,6 +805,94 @@ Allowed parameter names (case-sensitive):
 * ``theta_B_0``
 * ``theta_E``
 * ``theta_E_status``
+* ``helium_mass_fraction``
+
+breakpoints
+~~~~~~~~~~~
+
+EOS break points, currently only used in benedict2014.
+
+Allowed parameter names (case-sensitive):
+
+* ``V_b``
+* ``n``
+* ``a``
+* ``b``
+
+equations
+~~~~~~~~~
+
+List of equations used to build the EOS
+
+Allowed parameter names (case-sensitive):
+
+* ``equations``
+* ``gamma_volume``
+* ``thermal_pressure``
+* ``thermal_expansion``
+* ``reference_isotherm``
+* ``reference_adiabat``
+* ``thermal_energy``
+* ``pressure``
+* ``theta_volume``
+* ``gruneisen_each_moment``
+* ``double_debye``
+* ``quadratic_correction``
+* ``free_energy``
+* ``cold_equation``
+* ``gruneisen``
+* ``einstein_temperature``
+* ``anharmonic_electronic_pressure``
+* ``vinet``
+* ``cold``
+* ``cold_pressure``
+* ``bulk_modulus_temperature``
+* ``thermal_free_energy``
+* ``thermal_volume``
+
+phase_boundaries
+~~~~~~~~~~~~~~~~
+
+Validity range due to phase transition.
+
+Allowed parameter names (case-sensitive):
+
+* ``transition_from_previous``
+* ``dtransition_from_previous``
+* ``transition_to_next``
+* ``dtransition_to_next``
+* ``notes``
+
+source
+~~~~~~
+
+General information about the origin of tables and software.
+
+Allowed parameter names (case-sensitive):
+
+* ``name``
+* ``official_link``
+* ``version``
+* ``table_tp``
+* ``table_trho``
+* ``table_tp_MD``
+* ``languages``
+* ``github_link``
+* ``github_author``
+* ``zenodo_link``
+* ``zenodo_doi``
+* ``other_links``
+* ``notes``
+
+github
+~~~~~~
+
+Any information related to github.
+
+Allowed parameter names (case-sensitive):
+
+* ``link``
+* ``author``
 
 Thermo
 ------
@@ -811,13 +924,6 @@ Top-level fields
 science
 ~~~~~~~
 
-Allowed parameter names (case-sensitive):
-
-* ``composition_details``
-* ``mixture``
-* ``space_group``
-* ``type``
-
 .. list-table::
    :header-rows: 1
    :class: schema-fields
@@ -846,6 +952,18 @@ Allowed parameter names (case-sensitive):
      - —
      - Yes
      - ``"Fe"``
+   * - ``mixture``
+     - The chemical formula is that of a free mixture, as opposed to a specific molecule/phase.
+     - boolean or list of boolean
+     - —
+     - No
+     - ``true``
+   * - ``physical_state``
+     - Physical state of the material.
+     - string or list of string
+     - —
+     - No
+     - ``"solid"``
    * - ``phase``
      - Material phase name.
      - string or list of string
@@ -858,18 +976,36 @@ Allowed parameter names (case-sensitive):
      - —
      - No
      - ``"hcp"``
-   * - ``method``
+   * - ``space_group``
+     - Complete description of the internal symmetry of the crystal.
+     - string or list of string
+     - —
+     - No
+     - ``"Pbcn"``
+   * - ``mineral``
+     - Mineral from which the sample was obtained.
+     - string or list of string
+     - —
+     - No
+     - ``"olivine"``
+   * - ``type``
      - Experimental or computational method.
      - string or list of string
      - —
      - No
-     - ``"DAC"``
-   * - ``physical_state``
-     - Physical state of the material.
+     - ``"experimental"``
+   * - ``method``
+     - Details of the experimental or computational method employed.
      - string or list of string
      - —
      - No
-     - ``"solid"``
+     - ``"DAC"``
+   * - ``notes``
+     - Any notes about the scientific description of the EOS.
+     - string
+     - —
+     - No
+     - ``"The chemical formula is in weight percent."``
 
 validity
 ~~~~~~~~
@@ -963,16 +1099,21 @@ Allowed parameter names (case-sensitive):
 * ``column_order``
 * ``conversion_script``
 * ``data_status``
+* ``delimiter``
 * ``missing_value``
+* ``phase_assignment_status``
 * ``raw_file``
 * ``row_count``
 * ``row_order``
+* ``row_selection``
 * ``source_file``
 * ``source_location``
 * ``source_product``
+* ``standardized_file``
 * ``status``
 * ``temperature_column_included``
 * ``temperature_condition``
+* ``type``
 
 .. list-table::
    :header-rows: 1
@@ -984,12 +1125,6 @@ Allowed parameter names (case-sensitive):
      - Unit
      - Required
      - Example
-   * - ``delimiter``
-     - Separator regular expression used to read the accompanying thermo.dat file.
-     - string
-     - —
-     - No
-     - ``"\\s+"``
    * - ``file``
      - Filename of the accompanying standardized thermodynamic table.
      - string
@@ -1065,32 +1200,6 @@ Allowed parameter names (case-sensitive):
 * ``unit_cell_Z_status``
 * ``volume``
 * ``volume_conversion``
-
-dataset
-~~~~~~~
-
-Allowed parameter names (case-sensitive):
-
-* ``column_order``
-* ``conversion_script``
-* ``phase_assignment_status``
-* ``raw_file``
-* ``row_count``
-* ``row_selection``
-* ``source_location``
-* ``standardized_file``
-* ``temperature_column_included``
-* ``temperature_condition``
-* ``type``
-
-derived
-~~~~~~~
-
-Allowed parameter names (case-sensitive):
-
-* ``V``
-* ``molar_mass``
-* ``rho``
 
 uncertainty
 ~~~~~~~~~~~

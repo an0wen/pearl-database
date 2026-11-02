@@ -13,13 +13,13 @@ type = "fit"
 cold_type = "modified-tait"
 thermal_exist = true
 thermal_type = "einstein"
-reference_temperature = 298.15
 
 [validity]
 min_p = 0
 max_p = 250
 
 [parameters]
+T_0 = 298.15
 V_0 = 6.262
 K_0 = 105.9
 K_0_prime = 8.65

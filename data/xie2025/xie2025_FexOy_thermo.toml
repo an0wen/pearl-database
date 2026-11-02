@@ -1,13 +1,15 @@
 unique_id = "xie2025"
 
 [science]
-material = "Iron-Oxygen alloy"
-formula = "FexOy"
-composition_details = "Fe-X wt% O, X = 0, 2.8, 6.1, and 9.9; equivalent to 0, 9.26, 18.52, and 27.78 at% O"
+material = "iron-oxygen alloy"
+formula = "Fe_{x}O_{y}"
+mixture = true
 phase = "liquid"
 physical_state = "liquid"
 crystal = "na"
 method = "AIMD"
+notes = "Fe-X wt% O, X = 0, 2.8, 6.1, and 9.9; equivalent to 0, 9.26, 18.52, and 27.78 at% O"
+
 
 [other]
 notes = "Combined EOS for Fe and O. Data includes pure Fe end member but only goes up to 27.77% by moles (9.9% by weight) O."

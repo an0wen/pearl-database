@@ -12,7 +12,6 @@ notes = "The listed crystal structures describe the superionic oxygen sublattice
 [description]
 type = "tabulated" 
 thermal_exist = true  
-reference_temperature = 300  # Reference temperature used to connect original AQUA to new M21
 
 [validity]
 min_p =  0.1 
@@ -23,6 +22,7 @@ min_rho =  10e-10
 max_rho = 10e5 
 
 [parameters]
+T_0 = 300  # Reference temperature used to connect original AQUA to new M21
 
 [other]
 notes = "For phase boundaries and interpolation regions see section 2 of Cano Amoros et al. (2026)\n\nApplied constant entropy shifts:\n+425 J/kgK to M21\n\nApplied constant internal energy shifts:\n+6.32128736e5 J/kg to M21\n+7.7e7 J/kg to F16"

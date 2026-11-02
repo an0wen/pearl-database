@@ -28,26 +28,8 @@ theta_0 = 1000.0
 gamma_0 = 1.506
 beta = 7.02469
 gamma_inf = 1.14821
-
-[parameter_status]
-V_0 = "reported GGA Table 2 cell volume 167.42 Angstrom^3, converted to molar volume using Z=4 MgSiO3 formula units per Pbnm cell"
-K_0 = "reported GGA Table 2 Vinet parameter"
-K_0_prime = "reported GGA Table 2 Vinet parameter"
-P_0 = "Magrathea implementation parameter; not reported in Oganov & Ono 2004; corresponds to the -11.2 GPa GGA pressure correction used in later Oganov/Ono treatment and attributed there to Oganov et al. 2001"
-theta_0 = "Magrathea implementation parameter; not reported in Oganov & Ono 2004"
-gamma_0 = "Magrathea implementation parameter; not reported in Oganov & Ono 2004; consistent with the earlier Oganov et al. 2001 bridgmanite thermal EOS cited as refs. 20-21"
-beta = "Magrathea implementation parameter; not reported in Oganov & Ono 2004; consistent with the earlier Oganov et al. 2001 bridgmanite thermal EOS cited as refs. 20-21"
-gamma_inf = "Magrathea implementation parameter; not reported in Oganov & Ono 2004; consistent with the earlier Oganov et al. 2001 bridgmanite thermal EOS cited as refs. 20-21"
-
-[reported_values]
 V_0_cell_angstrom3 = 167.42
 Z_formula_units_per_cell = 4
-
-[implementation]
-source = "Magrathea EOSlist.cpp"
-magrathea_name = "Brg (Oganov)"
-magrathea_eqntype = 2
-notes = "Magrathea labels this the default bridgmanite/perovskite MgSiO3 EOS from Oganov & Ono 2004, Nature, GGA. Its V0=25.206 cm^3/mol is reproduced by converting the reported Table 2 GGA Pbnm cell volume 167.42 Angstrom^3 with Z=4."
 
 [other]
 notes = "The GGA parameter set is curated because Magrathea explicitly uses the GGA Oganov & Ono 2004 bridgmanite EOS as its default. The LDA Table 2 alternative (V0=163.35 Angstrom^3, K0=259.82 GPa, K0'=4.060) is not stored as a separate EOS."

@@ -12,7 +12,6 @@ type = "fit"
 cold_type = "bm3"
 thermal_exist = true
 thermal_type = "debye"
-reference_temperature = 300
 
 [validity]
 min_p = 95.2153318933e9

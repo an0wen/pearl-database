@@ -5,52 +5,166 @@ template_file = "template_label_thermo.toml"
 description = "Metadata for an accompanying *_thermo.dat thermodynamic table."
 
 [fields."unique_id"]
-ref = "source:unique_id"
+type = "string"
+description = "Source identifier linking source, EOS, and thermo files."
+unit = "—"
+required = true
+example = "template2026"
 
 [fields."science.material"]
-ref = "eos:science.material"
+type = "string"
+description = "Material name."
+unit = "—"
+required = true
+example = "iron"
+allow_list = true
 
 [fields."science.alt_name"]
-ref = "eos:science.alt_name"
+type = "string"
+description = "Alternative material names."
+unit = "—"
+required = false
+example = ["metallic iron"]
+allow_list = true
 
 [fields."science.formula"]
-ref = "eos:science.formula"
+type = "string"
+description = "Chemical formula."
+unit = "—"
+required = true
+example = "Fe"
+allow_list = true
 
-[fields."science.phase"]
-ref = "eos:science.phase"
-
-[fields."science.crystal"]
-ref = "eos:science.crystal"
-
-[fields."science.method"]
-ref = "eos:science.method"
+[fields."science.mixture"]
+type = "boolean"
+description = "The chemical formula is that of a free mixture, as opposed to a specific molecule/phase."
+unit = "—"
+required = false
+example = true
+allow_list = true
 
 [fields."science.physical_state"]
-ref = "eos:science.physical_state"
+type = "string"
+description = "Physical state of the material."
+unit = "—"
+required = false
+example = "solid"
+allow_list = true
+
+[fields."science.phase"]
+type = "string"
+description = "Material phase name."
+unit = "—"
+required = false
+example = "olivine"
+allow_list = true
+
+[fields."science.crystal"]
+type = "string"
+description = "Crystal structure."
+unit = "—"
+required = false
+example = "hcp"
+allow_list = true
+
+[fields."science.space_group"]
+type = "string"
+description = "Complete description of the internal symmetry of the crystal."
+unit = "—"
+required = false
+example = "Pbcn"
+allow_list = true
+
+[fields."science.mineral"]
+type = "string"
+description = "Mineral from which the sample was obtained."
+unit = "—"
+required = false
+example = "olivine"
+allow_list = true
+
+[fields."science.type"]
+type = "string"
+description = "Experimental or computational method."
+unit = "—"
+required = false
+example = "experimental"
+allow_list = true
+
+[fields."science.method"]
+type = "string"
+description = "Details of the experimental or computational method employed."
+unit = "—"
+required = false
+example = "DAC"
+allow_list = true
+
+[fields."science.notes"]
+type = "string"
+description = "Any notes about the scientific description of the EOS."
+unit = "—"
+required = false
+example = "The chemical formula is in weight percent."
+allow_list = false
 
 [fields."validity.min_p"]
 ref = "eos:validity.min_p"
 description = "Minimum pressure of the thermodynamic dataset."
+type = "float"
+unit = "Pa"
+required = false
+example = 1.0
 
 [fields."validity.max_p"]
 ref = "eos:validity.max_p"
 description = "Maximum pressure of the thermodynamic dataset."
+type = "float"
+unit = "Pa"
+required = false
+example = 1.0e9
 
 [fields."validity.min_t"]
 ref = "eos:validity.min_t"
 description = "Minimum temperature of the thermodynamic dataset."
+type = "float"
+unit = "K"
+required = false
+example = 300.0
 
 [fields."validity.max_t"]
 ref = "eos:validity.max_t"
 description = "Maximum temperature of the thermodynamic dataset."
+type = "float"
+unit = "K"
+required = false
+example = 1200.0
 
 [fields."validity.min_rho"]
 ref = "eos:validity.min_rho"
 description = "Minimum density of the thermodynamic dataset."
+type = "float"
+unit = "kg/m^3"
+required = false
+example = 1000.0
 
 [fields."validity.max_rho"]
 ref = "eos:validity.max_rho"
 description = "Maximum density of the thermodynamic dataset."
+type = "float"
+unit = "kg/m^3"
+required = false
+example = 16.0e3
+
+[sections.validity]
+allowed_names = [
+    "max_V",
+    "max_v",
+    "max_volume_per_atom",
+    "min_V",
+    "min_v",
+    "min_volume_per_atom",
+    "range_type",
+]
 
 [fields."other.notes"]
 type = "string"
@@ -59,13 +173,13 @@ unit = "—"
 required = false
 example = ""
 
-[fields."data.delimiter"]
-type = "string"
-description = "Separator regular expression used to read the accompanying thermo.dat file."
-unit = "—"
-required = false
-example = "\\s+"
-template = false
+# [fields."data.delimiter"]
+# type = "string"
+# description = "Separator regular expression used to read the accompanying thermo.dat file."
+# unit = "—"
+# required = false
+# example = "\\s+"
+# template = false
 
 [fields."data.file"]
 type = "string"
@@ -140,56 +254,9 @@ allowed_names = [
     "volume_conversion",
 ]
 
-[sections.data]
-allowed_names = [
-    "column_order",
-    "conversion_script",
-    "data_status",
-    "missing_value",
-    "raw_file",
-    "row_count",
-    "row_order",
-    "source_file",
-    "source_location",
-    "source_product",
-    "status",
-    "temperature_column_included",
-    "temperature_condition",
-]
-
-[sections.dataset]
-allowed_names = [
-    "column_order",
-    "conversion_script",
-    "phase_assignment_status",
-    "raw_file",
-    "row_count",
-    "row_selection",
-    "source_location",
-    "standardized_file",
-    "temperature_column_included",
-    "temperature_condition",
-    "type",
-]
-
-[sections.derived]
-allowed_names = [
-    "V",
-    "molar_mass",
-    "rho",
-]
-
 [sections.other]
 allowed_names = [
     "usedin",
-]
-
-[sections.science]
-allowed_names = [
-    "composition_details",
-    "mixture",
-    "space_group",
-    "type",
 ]
 
 [sections.uncertainty]
@@ -200,13 +267,25 @@ allowed_names = [
     "status",
 ]
 
-[sections.validity]
+[sections.data]
 allowed_names = [
-    "max_V",
-    "max_v",
-    "max_volume_per_atom",
-    "min_V",
-    "min_v",
-    "min_volume_per_atom",
-    "range_type",
+    "column_order",
+    "conversion_script",
+    "data_status",
+    "delimiter",
+    "missing_value",
+    "phase_assignment_status",
+    "raw_file",
+    "row_count",
+    "row_order",
+    "row_selection",
+    "source_file",
+    "source_location",
+    "source_product",
+    "standardized_file",
+    "status",
+    "temperature_column_included",
+    "temperature_condition",
+    "type",
+
 ]

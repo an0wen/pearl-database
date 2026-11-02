@@ -184,7 +184,7 @@ required = true
 example = "fit"
 
 [sections.description]
-description = "Description of the EOS in terms of type and methodology. A few fields are provided, but a full list is given at the end of this section."
+description = "Description of the EOS in terms of type and methodology."
 
 [fields."description.cold_type"]
 type = "string"
@@ -207,12 +207,26 @@ unit = "—"
 required = false
 example = "debye"
 
-[fields."description.reference_temperature"]
-type = "float"
-description = "Reference temperature of the cold curve."
-unit = "K"
+[fields."description.gruneisen_type"]
+type = "string"
+description = "Type of equation used for the Gruneisen parameter."
+unit = "—"
 required = false
-example = 300.0
+example = "constant"
+
+# [fields."description.reference_temperature"]
+# type = "float"
+# description = "Reference temperature of the cold curve."
+# unit = "K"
+# required = false
+# example = 300.0
+
+[fields."description.notes"]
+type = "string"
+description = "Thermal model; applicable when thermal_exist is true."
+unit = "—"
+required = false
+example = "debye"
 
 [sections.parameters]
 description = "Model-specific EOS and thermal parameters. Prefix uncertainties with d, for example dV_0. Allowed parameter names are listed below; descriptions and units are optional schema metadata."
@@ -251,12 +265,23 @@ allowed_names = [
     "V_0_O",
     "V_0_basis",
     "V_0_cell",
+    "V_0_cell_angstrom3",
     "V_0_status",
     "V_2500",
+    "V_2500_cell_angstrom3",
     "V_e",
     "V_gamma_ref",
+    "V_gamma_ref_cell_angstrom3",
     "V_p",
+    "V_0_angstrom3_per_atom",
+    "phi_0_eV_per_atom",
+    "V_p_angstrom3_per_atom",
+    "A_A_angstrom_minus3",
+    "A_B_angstrom_minus3",
+    "A_1_angstrom_minus3",
+    "V_e_angstrom3_per_atom",
     "Z",
+    "Z_formula_units_per_cell",
     "Z_status",
     "a",
     "a_0",
@@ -316,11 +341,19 @@ allowed_names = [
     "m_status",
     "n_atoms",
     "n_atoms_status",
+    "molar_mass",
+    "molar_mass_status",
     "phi_0",
     "pressure_shift",
     "q",
     "q_debye",
     "rho_0",
+    "thermal_expansion_at_0_gpa_a",
+    "thermal_expansion_at_0_gpa_b",
+    "thermal_expansion_at_0_gpa_c",
+    "thermal_expansion_at_130_gpa_a",
+    "thermal_expansion_at_130_gpa_b",
+    "thermal_expansion_at_130_gpa_c",
     "theta_0",
     "theta_01",
     "theta_02",
@@ -332,6 +365,16 @@ allowed_names = [
     "theta_B_0",
     "theta_E",
     "theta_E_status",
+    "helium_mass_fraction",
+]
+
+[sections.breakpoints]
+description = "EOS break points, currently only used in benedict2014."
+allowed_names = [
+    "V_b",
+    "n",
+    "a",
+    "b",
 ]
 
 [fields."validation.status"]
@@ -347,6 +390,69 @@ description = ""
 unit = "-"
 required = false
 example = ""
+
+[sections.equations]
+description = "List of equations used to build the EOS"
+allowed_names = [
+    "equations",
+    "gamma_volume",
+    "thermal_pressure",
+    "thermal_expansion",
+    "reference_isotherm",
+    "reference_adiabat",
+    "thermal_energy",
+    "pressure",
+    "theta_volume",
+    "gruneisen_each_moment",
+    "double_debye",
+    "quadratic_correction",
+    "free_energy",
+    "cold_equation",
+    "gruneisen",
+    "einstein_temperature",
+    "anharmonic_electronic_pressure",
+    "vinet",
+    "cold",
+    "cold_pressure",
+    "bulk_modulus_temperature",
+    "thermal_free_energy",
+    "thermal_volume",
+]
+
+[sections.phase_boundaries]
+description = "Validity range due to phase transition."
+allowed_names = [
+    "transition_from_previous",
+    "dtransition_from_previous",
+    "transition_to_next",
+    "dtransition_to_next",
+    "notes",
+]
+
+[sections.source]
+description = "General information about the origin of tables and software."
+allowed_names = [
+    "name",
+    "official_link",
+    "version",
+    "table_tp",
+    "table_trho",
+    "table_tp_MD",
+    "languages",
+    "github_link",
+    "github_author",
+    "zenodo_link",
+    "zenodo_doi",
+    "other_links",
+    "notes"
+]
+
+[sections.github]
+description = "Any information related to github."
+allowed_names = [
+    "link",
+    "author"
+]
 
 [fields."other.notes"]
 type = "string"

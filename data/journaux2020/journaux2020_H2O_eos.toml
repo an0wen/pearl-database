@@ -10,7 +10,7 @@ method = "Gibbs local-basis-function representations distributed as the SeaFreez
 [description]
 type = "code"
 thermal_exist = true
-representation = "Gibbs energy local basis functions (sixth-order tensor B-splines)"
+notes = "Gibbs energy local basis functions (sixth-order tensor B-splines)"
 
 [validity]
 range_type = "aggregate publication scope for SeaFreeze v0.9.2; individual phase representations have phase-specific domains"
@@ -18,19 +18,14 @@ max_p = 2.3e9
 min_t = 130.0
 max_t = 500.0
 
-[software]
+[source]
 name = "SeaFreeze"
-repository = "https://github.com/Bjournaux/SeaFreeze/tree/master"
-archive_doi = "https://doi.org/10.5281/zenodo.3367730"
-published_version = "0.9.2"
+github_link = "https://github.com/Bjournaux/SeaFreeze/tree/master"
+github_author = "Bjournaux"
+zenodo_doi = "https://doi.org/10.5281/zenodo.3367730"
+version = "0.9.2"
 languages = ["Python", "MATLAB"]
-source_location = "Section 3.2.6 and Data Availability Statement"
 notes = "All results in Journaux et al. 2020 were computed with released SeaFreeze version 0.9.2. The GitHub master repository is the continuing software project and may contain later phases, solutes, expanded ranges, interface changes, and bug fixes that are outside the 2020 publication."
-
-[outputs]
-thermodynamic = ["G", "rho", "Cp", "Cv", "S", "U", "H", "Kt", "Ks", "alpha", "chemical_potential"]
-elastic = ["shear_modulus", "Vp", "Vs"]
-phase_equilibrium = true
 
 [other]
 notes = "This is a PEARL code-type EOS entry. It intentionally stores software identity, publication-version information, and scope rather than copying the internal spline coefficients. The current SeaFreeze repository should be used to obtain the executable implementation. Ice VII/X and aqueous NaCl representations presently in the live repository are later additions and are not attributed to Journaux et al. 2020."

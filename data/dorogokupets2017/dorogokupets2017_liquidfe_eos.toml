@@ -12,7 +12,6 @@ type = "fit" # Type of EOS, e.g. "fit" or "tabulated"
 cold_type = "Vinet"  # Type of isothermal EoS, e.g. "bm3" for Birch-Murnaghan 3rd order
 thermal_exist = true  # True if the EOS includes a thermal component, false if it is purely isothermal
 thermal_type = "einstein+quadratic+magnetic+entropy"  # Type of thermal model, e.g. "debye" for Mie-Gruneisen-Debye
-reference_temperature = 1811  # Reference temperature for the cold curve, e.g. 300 K
 
 [validity]
 # Validity range corresponds to minimum and maximum values in provided tables
@@ -24,6 +23,7 @@ min_rho =  6895.9872274 # Calculated from V  # Lower boundary in density of EOS 
 max_rho =   11698.2950017 # Calculated from V # Upper boundary in pressure of EOS validity range, e.g. 12e3 kg/m^3
 
 [parameters]
+T_0 = 1811  # Reference temperature for the cold curve, e.g. 300 K
 # Parameterization includes additional terms in helmholtz free energy that do not impact density, F=(Isothermal+Thermal terms)+U_0+F_mag(T)-F_mag(T_0)-a_S*R*(T-T_0)
 V_0 = 7.957e-6 # Fit following Anderson, W. W. & Ahrens, T. J. An equation of state for liquid iron and implications for the Earths core. J. Geophys. Res. 99, 4273–4284 (1994)
 rho_0 = 7.018977001e3

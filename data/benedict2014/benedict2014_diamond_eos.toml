@@ -13,9 +13,9 @@ type = "free-energy fit"
 cold_type = "Vinet"
 thermal_exist = true
 thermal_type = "double-Debye quasiharmonic + small volume-independent anharmonic T^2 correction"
-reference_temperature = 0.0
 
 [parameters]
+T_0 = 0.0
 V_0 = 3.4346677610584e-06
 B_0 = 432400000000
 B_0_prime = 3.793
@@ -33,8 +33,6 @@ B_1 = 0.499
 V_e = 3.48380842966e-06
 alpha_0 = 3.79e-05
 kappa = 0
-
-[reported_values]
 V_0_angstrom3_per_atom = 5.7034
 phi_0_eV_per_atom = -9.066
 V_p_angstrom3_per_atom = 5.571
@@ -42,20 +40,6 @@ A_A_angstrom_minus3 = -0.316
 A_B_angstrom_minus3 = 0.168
 A_1_angstrom_minus3 = 0.0846
 V_e_angstrom3_per_atom = 5.785
-
-[parameter_status]
-V_0 = "reported Table I cold-curve parameter; converted from Angstrom^3/atom to m^3/mol"
-B_0 = "reported Table I cold-curve parameter; converted from GPa to Pa"
-B_0_prime = "reported Table I cold-curve parameter"
-phi_0 = "reported Table I cold energy; converted from eV/atom to J/mol"
-theta_A_0 = "reported Table I quasiharmonic phonon parameter"
-theta_B_0 = "reported Table I quasiharmonic phonon parameter"
-theta_1_0 = "reported Table I quasiharmonic phonon first-moment parameter"
-A_A = "reported Table I volume-dependence coefficient; converted from Angstrom^-3 to mol/m^3"
-A_B = "reported Table I volume-dependence coefficient; converted from Angstrom^-3 to mol/m^3"
-A_1 = "reported Table I volume-dependence coefficient; converted from Angstrom^-3 to mol/m^3"
-alpha_0 = "reported Table I anharmonic ion-thermal coefficient in K^-1"
-kappa = "reported Table I exponent"
 
 [equations]
 theta_volume = "theta_i(V) = theta_i0 * (V/V_p)^(-B_i) * exp[A_i*(V_p - V)]"

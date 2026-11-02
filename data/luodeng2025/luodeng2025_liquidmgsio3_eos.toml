@@ -12,7 +12,6 @@ type = "fit"
 cold_type = "Vinet"
 thermal_exist = true
 thermal_type = "rtpress"
-reference_temperature = 3000  # K (RTpress reference adiabat T0)
 
 [validity]
 min_p = 1e5       # Pa
@@ -23,6 +22,7 @@ min_rho = 2214    # kg/m^3  (evaluated over the validity box)
 max_rho = 10324   # kg/m^3
 
 [parameters]
+T_0 = 3000  # K (RTpress reference adiabat T0)
 # RTpress formalism (Wolf & Bower 2018, doi:10.1016/j.pepi.2018.02.004);
 # parameter set from Luo & Deng (2025), Table 1 ("This study"), an AIMD
 # recalibration of MgSiO3 melt to terapascal pressures.

@@ -12,7 +12,6 @@ type = "fit"
 cold_type = "Keane"
 thermal_exist = true
 thermal_type = "mie-gruneisen-debye"
-reference_temperature = 300  # K
 
 [validity]
 # Ab initio (fit8) calibration range
@@ -24,6 +23,7 @@ min_rho = 3636    # kg/m^3  (evaluated over the validity box)
 max_rho = 9779    # kg/m^3
 
 [parameters]
+T_0 = 300  # K
 # Sakai et al. (2016), Table 1, "fit8" (ab initio, Keane model). Keane cold
 # equation of state; Mie-Grueneisen-Debye thermal model with an Al'tshuler
 # Grueneisen parameter gamma(V) = gamma_inf + (gamma_0 - gamma_inf)(V/V0)^beta.

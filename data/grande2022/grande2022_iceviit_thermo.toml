@@ -9,18 +9,6 @@ crystal = "tetragonal"
 space_group = "P-42m"
 method = "diamond-anvil-cell synchrotron powder XRD; Le Bail volume extraction; Au pressure marker"
 
-[dataset]
-type = "experimental P-V"
-source_location = "Supplementary Information, Table 4, pp. 19-24"
-raw_file = "grande2022_table4_thermo_raw.dat"
-standardized_file = "grande2022_iceviit_thermo.dat"
-conversion_script = "grande2022_table4_thermo.py"
-row_count = 83
-row_selection = "5.1 GPa < P <= 30.9 GPa using nominal final-paper phase boundaries"
-phase_assignment_status = "derived from the authors' preferred final-paper nominal phase boundaries"
-temperature_column_included = false
-column_order = ["rho[kg/m^3]", "P[Pa]", "dP[Pa]", "V[m^3/mol]"]
-temperature_condition = "room temperature; nominally approximately 300 K, but no row-resolved temperatures are reported in Table 4"
 
 [validity]
 min_p = 5260000000
@@ -61,3 +49,16 @@ conversion = "V_molar = V_cell_A3 * 1e-30 * N_A / Z"
 
 [other]
 notes = "Table 4 states that all ice volumes were indexed by Le Bail extraction assuming a bcc Pn-3m cell. The standardized molar volume therefore uses Z=2 for the indexed cell. Temperature is intentionally metadata-only rather than a repeated 300 K column because the source does not tabulate a temperature for each pressure-volume measurement."
+
+[data]
+type = "experimental P-V"
+source_location = "Supplementary Information, Table 4, pp. 19-24"
+raw_file = "grande2022_table4_thermo_raw.dat"
+standardized_file = "grande2022_iceviit_thermo.dat"
+conversion_script = "grande2022_table4_thermo.py"
+row_count = 83
+row_selection = "5.1 GPa < P <= 30.9 GPa using nominal final-paper phase boundaries"
+phase_assignment_status = "derived from the authors' preferred final-paper nominal phase boundaries"
+temperature_column_included = false
+column_order = ["rho[kg/m^3]", "P[Pa]", "dP[Pa]", "V[m^3/mol]"]
+temperature_condition = "room temperature; nominally approximately 300 K, but no row-resolved temperatures are reported in Table 4"

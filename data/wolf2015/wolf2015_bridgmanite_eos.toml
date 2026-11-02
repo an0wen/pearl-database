@@ -12,7 +12,6 @@ type = "fit"
 cold_type = "Vinet"
 thermal_exist = true
 thermal_type = "mie-gruneisen-debye"
-reference_temperature = 300  # K
 
 [validity]
 min_p = 20e9      # Pa
@@ -23,6 +22,7 @@ min_rho = 4149    # kg/m^3  (evaluated over the validity box)
 max_rho = 5543    # kg/m^3
 
 [parameters]
+T_0 = 300  # K
 # Wolf et al. (2015), Table 3, "0% Fe" (pure MgSiO3) column. Vinet cold
 # curve referenced to 300 K; Mie-Grueneisen-Debye thermal model with a
 # power-law Grueneisen parameter gamma(V) = gamma_0 (V/V0)^q. Theta_0 was

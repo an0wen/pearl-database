@@ -15,7 +15,6 @@ type = "fit"
 cold_type = "Kunc"
 thermal_exist = true
 thermal_type = "dual-einstein + anharmonic"
-reference_temperature = 298.15  # K
 
 [validity]
 min_p = 1e5       # Pa (1 bar reference)
@@ -26,6 +25,7 @@ min_rho = 2914    # kg/m^3  (evaluated over the validity box)
 max_rho = 3470    # kg/m^3
 
 [parameters]
+T_0 = 298.15  # K
 # Sokolova et al. (2022), Table 2 (orthoenstatite). Kunc cold EoS (k = 5).
 # Dual-Einstein + anharmonic thermal model (see the LP-clinoenstatite entry
 # for the full functional form). This is the only one of the three pyroxene

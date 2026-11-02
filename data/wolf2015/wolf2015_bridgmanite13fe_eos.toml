@@ -13,7 +13,6 @@ type = "fit"
 cold_type = "Vinet"
 thermal_exist = true
 thermal_type = "mie-gruneisen-debye"
-reference_temperature = 300  # K
 
 [validity]
 min_p = 30e9      # Pa
@@ -24,6 +23,7 @@ min_rho = 4494    # kg/m^3  (evaluated over the validity box)
 max_rho = 5730    # kg/m^3
 
 [parameters]
+T_0 = 300  # K
 # Wolf et al. (2015), Table 3, "13% Fe" column: (Mg0.87Fe0.13)SiO3, the
 # primary new measurement of that study (laser-heated DAC XRD). Vinet cold
 # curve referenced to 300 K; Mie-Grueneisen-Debye with power-law Grueneisen
