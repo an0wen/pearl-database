@@ -3,6 +3,7 @@ unique_id = "journaux2020"
 [science]
 material = "water"
 formula = "H2O"
+physical_state = ["solid", "liquid"]
 phase = ["ice-Ih", "ice-II", "ice-III", "ice-V", "ice-VI", "liquid"]
 method = "Gibbs local-basis-function representations distributed as the SeaFreeze software package"
 
@@ -31,13 +32,5 @@ thermodynamic = ["G", "rho", "Cp", "Cv", "S", "U", "H", "Kt", "Ks", "alpha", "ch
 elastic = ["shear_modulus", "Vp", "Vs"]
 phase_equilibrium = true
 
-[provenance]
-ice_Ih = "LBF conversion of Feistel & Wagner 2006 representation"
-ice_II = "Journaux et al. 2020 Gibbs representation"
-ice_III = "Journaux et al. 2020 Gibbs representation"
-ice_V = "Journaux et al. 2020 Gibbs representation"
-ice_VI = "Journaux et al. 2020 Gibbs representation"
-liquid = "Bollengier et al. 2019 Gibbs LBF water representation"
-
 [other]
-notes = "This is a PEARL code-type EOS entry. It intentionally stores software identity, provenance, publication-version information, and scope rather than copying the internal spline coefficients. The current SeaFreeze repository should be used to obtain the executable implementation. Ice VII/X and aqueous NaCl representations presently in the live repository are later additions and are not attributed to Journaux et al. 2020."
+notes = "This is a PEARL code-type EOS entry. It intentionally stores software identity, publication-version information, and scope rather than copying the internal spline coefficients. The current SeaFreeze repository should be used to obtain the executable implementation. Ice VII/X and aqueous NaCl representations presently in the live repository are later additions and are not attributed to Journaux et al. 2020."

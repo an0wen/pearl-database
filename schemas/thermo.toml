@@ -74,3 +74,139 @@ unit = "—"
 required = false
 example = "template2026_label_thermo.dat"
 template = false
+
+[sections.columns]
+allowed_names = [
+    "P.conversion",
+    "P.header",
+    "P.reported_unit",
+    "P.source_column",
+    "P.status",
+    "P.unit",
+    "V.conversion",
+    "V.header",
+    "V.source_column",
+    "V.status",
+    "V.unit",
+    "V_cell.notes",
+    "V_cell.status",
+    "V_cell.unit",
+    "conversion",
+    "dP.conversion",
+    "dP.header",
+    "dP.notes",
+    "dP.reported_unit",
+    "dP.source_column",
+    "dP.status",
+    "dP.unit",
+    "description",
+    "drho.reported_unit",
+    "drho.status",
+    "drho.unit",
+    "header",
+    "name",
+    "original_name",
+    "original_unit",
+    "rho.conversion",
+    "rho.header",
+    "rho.reported_unit",
+    "rho.status",
+    "rho.unit",
+    "source_column",
+    "source_location",
+    "status",
+    "unit",
+]
+
+[sections.conversion]
+allowed_names = [
+    "avogadro_constant",
+    "avogadro_constant_status",
+    "cell_formula_units",
+    "density_conversion",
+    "density_equation",
+    "density_uncertainty_equation",
+    "electron_volt_joule",
+    "energy",
+    "molar_mass",
+    "molar_mass_status",
+    "molar_mass_unit",
+    "molar_volume_equation",
+    "uncertainty_conversion",
+    "unit_cell_Z",
+    "unit_cell_Z_note",
+    "unit_cell_Z_status",
+    "volume",
+    "volume_conversion",
+]
+
+[sections.data]
+allowed_names = [
+    "column_order",
+    "conversion_script",
+    "data_status",
+    "missing_value",
+    "raw_file",
+    "row_count",
+    "row_order",
+    "source_file",
+    "source_location",
+    "source_product",
+    "status",
+    "temperature_column_included",
+    "temperature_condition",
+]
+
+[sections.dataset]
+allowed_names = [
+    "column_order",
+    "conversion_script",
+    "phase_assignment_status",
+    "raw_file",
+    "row_count",
+    "row_selection",
+    "source_location",
+    "standardized_file",
+    "temperature_column_included",
+    "temperature_condition",
+    "type",
+]
+
+[sections.derived]
+allowed_names = [
+    "V",
+    "molar_mass",
+    "rho",
+]
+
+[sections.other]
+allowed_names = [
+    "usedin",
+]
+
+[sections.science]
+allowed_names = [
+    "composition_details",
+    "mixture",
+    "space_group",
+    "type",
+]
+
+[sections.uncertainty]
+allowed_names = [
+    "dP",
+    "dT",
+    "dV_cell",
+    "status",
+]
+
+[sections.validity]
+allowed_names = [
+    "max_V",
+    "max_v",
+    "max_volume_per_atom",
+    "min_V",
+    "min_v",
+    "min_volume_per_atom",
+    "range_type",
+]

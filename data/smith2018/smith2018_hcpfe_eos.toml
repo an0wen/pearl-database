@@ -3,9 +3,9 @@ unique_id = "smith2018"
 [science]
 material = "iron"
 formula = "Fe"
-phase = "gamma"
-crystal = "hcp"
 physical_state = "solid"
+phase = "epsilon"
+crystal = "hcp"
 method = "NIF ramp compression; Vinet fit to isentrope with Magrathea thermal implementation"
 
 [description]
@@ -61,4 +61,4 @@ magrathea_atomic_number = 26
 notes = "EOSlist.cpp labels this as the default hcp-Fe EOS and states that the Gruneisen parameters were determined by fitting Smith et al. Fig. 3b. Magrathea v1 states the fit used its Eq. 13 and maximum-likelihood estimation. EOS.cpp implements the Altshuler volume form given above."
 
 [other]
-notes = "Important provenance distinction: Smith et al. fit the Vinet expression to the measured isentrope, not to a 300 K isotherm. Magrathea then uses this Vinet curve in its generic thermal EOS machinery with a 300 K implementation default and a Debye/Gruneisen thermal correction. The 300 K anchor and the gamma(V) fit are therefore implementation-level choices, not Smith et al. author-reported fit parameters. No temperature validity range is assigned because Supplementary Table 1a does not tabulate T."
+notes = "Important distinction: Smith et al. fit the Vinet expression to the measured isentrope, not to a 300 K isotherm. Magrathea then uses this Vinet curve in its generic thermal EOS machinery with a 300 K implementation default and a Debye/Gruneisen thermal correction. The 300 K anchor and the gamma(V) fit are therefore implementation-level choices, not Smith et al. author-reported fit parameters. No temperature validity range is assigned because Supplementary Table 1a does not tabulate T."

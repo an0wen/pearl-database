@@ -1,10 +1,9 @@
 unique_id = "cozza2026"
 
 [science]
-material = "hydrogen"  # Material name, e.g. "iron"
-formula = "H"  # Chemical formula, e.g. "Fe"
-phase = "fluid/plasma"
-physical_state = "fluid/plasma"
+material = "hydrogen"
+formula = "H"
+physical_state = ["fluid", "plasma"]
 method = "wide-range composite tabulated EOS"
 
 [description]

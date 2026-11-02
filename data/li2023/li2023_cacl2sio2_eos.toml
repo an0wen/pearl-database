@@ -5,7 +5,7 @@ material = "silicon dioxide"
 formula = "SiO2"
 physical_state = "solid"
 phase = "CaCl2-type"
-crystal = "CaCl2"
+crystal = "CaCl2-type"
 space_group = "Pnnm"
 method = ["DFT", "quasi-harmonic approximation"]
 
@@ -26,10 +26,6 @@ equations = [
   "F(V,T) = F_T0(V) + F_th(V,T)",
 ]
 
-[setup]
-summary = "VASP 5.4.4 PAW/PBE-GGA calculations with Phonopy quasi-harmonic lattice dynamics; generalized rescaling was applied before final P-V-T-F regression."
-phase_specific = "LD supercell 3x3x4."
-
 [source_data]
 raw_file = "li2023_sio2_thermo_raw.xlsx"
 sheet = "TVPF"
@@ -46,7 +42,7 @@ min_v = 1.08117e-5
 max_v = 1.34053e-5
 min_rho = 4.48213e+3
 max_rho = 5.55734e+3
-density_status = "derived from V using adopted molar mass 0.0600843 kg/mol"
+conversions = "Density derived from V using adopted molar mass 0.0600843 kg/mol."
 
 [parameters]
 V_0 = 1.407e-5

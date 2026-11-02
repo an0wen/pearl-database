@@ -3,9 +3,11 @@ unique_id = "canoamoros2026"
 [science]
 material = "water"
 formula = "H2O"
+physical_state = ["solid", "liquid", "gas", "supercritical", "superionic"]
 phase = ["ice-Ih", "ice-II", "ice-III", "ice-V", "ice-VI", "ice-VII", "ice-VII*", "ice-X", "liquid", "gas", "supercritical", "superionic"]
-crystal = "superionic: fcc, bcc"  
+crystal = ["fcc", "bcc"]
 method = ["DFT-MD", "TF-MD", "analytical fit", "tabulated"]
+notes = "The listed crystal structures describe the superionic oxygen sublattice. "
 
 [description]
 type = "tabulated" 

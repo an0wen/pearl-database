@@ -3,9 +3,9 @@ unique_id = "musella2019"
 [science]
 material = "magnesium oxide"
 formula = "MgO"
-phase = "B2"
-crystal = "CsCl-type cubic"
 physical_state = "solid"
+phase = "B2"
+crystal = "CsCl-type"
 method = "finite-temperature LDA DFT ab initio molecular dynamics"
 
 [description]

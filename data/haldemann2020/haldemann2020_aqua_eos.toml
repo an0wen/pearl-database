@@ -1,11 +1,11 @@
 unique_id = "haldemann2020"
 
 [science]
-material = "water"  # Material name, e.g. "iron"
-formula = "H2O"  # Chemical formula, e.g. "Fe"
-phase = ["ice-Ih", "ice-II", "ice-III", "ice-V", "ice-VI", "ice-VII", "ice-X", "liquid", "gas", "supercritical", "superionic", "plasma"]  # Phase, e.g. "solid"
-crystal = ""  # Crystal structure, e.g. "hcp"
-method = "collection"  # Experimental or computational method, e.g. "DAC"
+material = "water"
+formula = "H2O"
+physical_state = ["solid", "liquid", "gas", "supercritical", "superionic", "plasma"]
+phase = ["ice-Ih", "ice-II", "ice-III", "ice-V", "ice-VI", "ice-VII", "ice-X", "liquid", "gas", "supercritical", "superionic", "plasma"]
+method = "collection"
 
 [description]
 type = "tabulated" # Type of EOS, e.g. "fit" or "tabulated"

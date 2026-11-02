@@ -1,11 +1,11 @@
 unique_id = "mazevet2019"
 
 [science]
-material = "water"  # Material name, e.g. "iron"
-formula = "H2O"  # Chemical formula, e.g. "Fe"
-phase = ["ice-X", "liquid", "gas", "supercritical", "superionic", "plasma"]  # Phase, e.g. "solid"
-crystal = ""  # Crystal structure, e.g. "hcp"
-method = "ab-initio"  # Experimental or computational method, e.g. "DAC"
+material = "water"
+formula = "H2O"
+physical_state = ["solid", "liquid", "gas", "supercritical", "superionic", "plasma"]
+phase = ["ice-X", "liquid", "gas", "supercritical", "superionic", "plasma"]
+method = "ab-initio"
 
 [description]
 type = "fit" # Type of EOS, e.g. "fit" or "tabulated"

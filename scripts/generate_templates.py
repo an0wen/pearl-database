@@ -13,12 +13,16 @@ def generate(output_dir=ROOT / 'data' / '_template'):
         for section, fields in sections(schema).items():
             fields = {name: field for name, field in fields.items() if field.get('template', True)}
             note = schema.get('sections', {}).get(section, {}).get('description')
-            if not fields and not note:
+            allowed = schema.get('sections', {}).get(section, {}).get('allowed_names', [])
+            if not fields and not note and not allowed:
                 continue
             if section:
                 lines.append(f'[{section}]')
             if note:
                 lines.append('# ' + note)
+            if allowed:
+                lines.append('# Allowed parameter names:')
+                lines.extend('#   ' + name for name in allowed)
             for name, field in fields.items():
                 required = 'yes' if field['required'] else 'no'
                 lines.append(f'{name} = {toml_value(field["example"])}  # {field["description"]} | Unit: {field["unit"]} | Required: {required}')

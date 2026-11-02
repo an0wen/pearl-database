@@ -15,4 +15,4 @@ ingested_when = "2026-08-31"
 last_updated = "2026-08-31"
 
 [other]
-notes = "This PEARL entry curates the MgSiO3 bridgmanite GGA Vinet EOS from Table 2 and records the directly reported GGA bridgmanite-to-post-perovskite theoretical phase boundary. Magrathea implementation parameters are retained with explicit provenance where they are adopted from earlier work rather than reported in this 2004 paper."
+notes = "This PEARL entry curates the MgSiO3 bridgmanite GGA Vinet EOS from Table 2 and records the directly reported GGA bridgmanite-to-post-perovskite theoretical phase boundary. Magrathea implementation parameters are retained with explicit attribution where they are adopted from earlier work rather than reported in this 2004 paper."

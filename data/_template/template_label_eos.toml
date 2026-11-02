@@ -8,28 +8,158 @@ unique_id = "template2026"  # Source identifier linking source, EOS, and thermo 
 material = "iron"  # Material name. | Unit: — | Required: yes
 alt_name = ["metallic iron"]  # Alternative material names. | Unit: — | Required: no
 formula = "Fe"  # Chemical formula. | Unit: — | Required: yes
-phase = "solid"  # Material phase designation. | Unit: — | Required: yes
-crystal = "hcp"  # Crystal structure. | Unit: — | Required: no
-method = "DAC"  # Experimental or computational method. | Unit: — | Required: no
+mixture = true  # The chemical formula is that of a free mixture, as opposed to a specific molecule/phase. | Unit: — | Required: no
 physical_state = "solid"  # Physical state of the material. | Unit: — | Required: no
+phase = "olivine"  # Material phase name. | Unit: — | Required: no
+crystal = "hcp"  # Crystal structure. | Unit: — | Required: no
+space_group = "Pbcn"  # Complete description of the internal symmetry of the crystal. | Unit: — | Required: no
+mineral = "olivine"  # Mineral from which the sample was obtained. | Unit: — | Required: no
+method = "DAC"  # Experimental or computational method. | Unit: — | Required: no
+notes = "The chemical formula is in weight percent."  # Any notes about the scientific description of the EOS. | Unit: — | Required: no
+
+[validity]
+min_p = 1.0  # Minimum pressure of the EOS validity range. | Unit: Pa | Required: no
+max_p = 1000000000.0  # Maximum pressure of the EOS validity range. | Unit: Pa | Required: no
+min_t = 300.0  # Minimum temperature of the EOS validity range. | Unit: K | Required: no
+max_t = 1200.0  # Maximum temperature of the EOS validity range. | Unit: K | Required: no
+min_rho = 1000.0  # Minimum density of the EOS validity range. | Unit: kg/m^3 | Required: no
+max_rho = 16000.0  # Maximum density of the EOS validity range. | Unit: kg/m^3 | Required: no
+min_v = 1e-05  # Minimum molar volume of the EOS validity range. | Unit: m^3/mol | Required: no
+max_v = 2e-05  # Maximum molar volume of the EOS validity range. | Unit: m^3/mol | Required: no
+range_type = "Range of fitted data."  # How the validity range was obtained. | Unit: — | Required: no
+conversions = "Density derived from V using adopted molar mass 0.01 kg/mol."  # Conversions of units to fill all fields. | Unit: — | Required: no
+notes = "Validity range not recommended by the author."  # Other notes. | Unit: — | Required: no
 
 [description]
+# Description of the EOS in terms of type and methodology. A few fields are provided, but a full list is given at the end of this section.
 type = "fit"  # EOS representation, for example fit or tabulated. | Unit: — | Required: yes
 cold_type = "bm3"  # Isothermal EOS model. | Unit: — | Required: no
 thermal_exist = true  # Whether the EOS includes a thermal component. | Unit: — | Required: yes
 thermal_type = "debye"  # Thermal model; applicable when thermal_exist is true. | Unit: — | Required: no
 reference_temperature = 300.0  # Reference temperature of the cold curve. | Unit: K | Required: no
 
-[validity]
-min_p = 10000000000.0  # Minimum pressure of the EOS validity range. | Unit: Pa | Required: no
-max_p = 20000000000.0  # Maximum pressure of the EOS validity range. | Unit: Pa | Required: no
-min_t = 300.0  # Minimum temperature of the EOS validity range. | Unit: K | Required: no
-max_t = 600.0  # Maximum temperature of the EOS validity range. | Unit: K | Required: no
-min_rho = 8000.0  # Minimum density of the EOS validity range. | Unit: kg/m^3 | Required: no
-max_rho = 16000.0  # Maximum density of the EOS validity range. | Unit: kg/m^3 | Required: no
+[validation]
+status = ""  #  | Unit: - | Required: no
+notes = ""  #  | Unit: - | Required: no
 
 [other]
 notes = ""  # Additional usage notes; the publication remains the primary model description. | Unit: — | Required: no
 
 [parameters]
-# Model-specific EOS and thermal parameters. Prefix uncertainties with d, for example dV_0. Parameter names and units must be documented for the chosen model.
+# Model-specific EOS and thermal parameters. Prefix uncertainties with d, for example dV_0. Allowed parameter names are listed below; descriptions and units are optional schema metadata.
+# Allowed parameter names:
+#   A
+#   A_1
+#   A_A
+#   A_B
+#   B
+#   B_0
+#   B_0_prime
+#   B_1
+#   B_A
+#   B_B
+#   E_0
+#   E_0_basis
+#   E_0_status
+#   K_0
+#   K_0_Fe
+#   K_0_O
+#   K_0_prime
+#   K_0_prime_Fe
+#   K_0_prime_O
+#   K_0_prime_prime
+#   K_0_prime_status
+#   K_0_status
+#   K_2500
+#   K_2500_prime
+#   K_inf_prime
+#   P_0
+#   T_0
+#   T_C
+#   U_0
+#   V_0
+#   V_0_Fe
+#   V_0_O
+#   V_0_basis
+#   V_0_cell
+#   V_0_status
+#   V_2500
+#   V_e
+#   V_gamma_ref
+#   V_p
+#   Z
+#   Z_status
+#   a
+#   a_0
+#   a_0_status
+#   a_0_unit
+#   a_s
+#   alpha_0
+#   alpha_V
+#   alpha_V_status
+#   b
+#   b_0
+#   b_1
+#   b_2
+#   b_3
+#   b_4
+#   b_definition
+#   b_units
+#   beta
+#   beta_status
+#   c
+#   dE_0
+#   dK_0
+#   dK_0_prime
+#   dK_dT_P
+#   dK_dT_at_P
+#   dK_prime_dT_at_P
+#   dV_0
+#   dV_0_cell
+#   dalpha_0
+#   dalpha_V
+#   db_0
+#   db_1
+#   db_2
+#   db_3
+#   db_4
+#   dgamma_0
+#   dgamma_0_prime
+#   dq
+#   drho_0
+#   dtheta_0
+#   e_0
+#   g
+#   gamma_0
+#   gamma_0_prime
+#   gamma_0_prime_definition
+#   gamma_0_status
+#   gamma_inf
+#   gamma_inf_status
+#   k
+#   kappa
+#   m
+#   m_1
+#   m_2
+#   m_anh
+#   m_rt
+#   m_rt_status
+#   m_status
+#   n_atoms
+#   n_atoms_status
+#   phi_0
+#   pressure_shift
+#   q
+#   q_debye
+#   rho_0
+#   theta_0
+#   theta_01
+#   theta_02
+#   theta_0_status
+#   theta_1
+#   theta_1_0
+#   theta_2
+#   theta_A_0
+#   theta_B_0
+#   theta_E
+#   theta_E_status

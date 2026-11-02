@@ -3,8 +3,8 @@ unique_id = "hollandpowell2011"
 [science]
 material = "iron metasilicate"
 formula = "Fe2Si2O6"
-phase = "ferrosilite"
 physical_state = "solid"
+phase = "ferrosilite"
 crystal = "orthorhombic"
 mineral = "orthopyroxene"
 

@@ -5,7 +5,7 @@ material = "water"
 formula = "H2O"  
 phase = ["ice-Ih", "ice-II", "ice-III", "ice-V", "ice-VI", "ice-VII", "ice-VII*", "ice-X", "liquid", "gas", "supercritical", "superionic"]
 crystal = "superionic: fcc, bcc"  
-method = "
+method = """
 	Region 1: Gibbs free energy fit to experimental data (with theoretical constraints at low T)
 	Region 2: Gibbs free energy fit to experimental data and statistically calculated vibrational energies
 	Region 3: Helmholtz free energy fit to DFT-MD and static DFT data (validated against experiments)
@@ -13,7 +13,7 @@ method = "
 	Region 5: Region 5: Generic warm dense matter free energy parametrised with DFT-MD EoS data (bcc and fcc superionic phases)
 	Region 6: chemical equilibrium calculation
 	Region 7: Helmholtz free energy fit to DFT-MD and Thomas-Fermi MD data
-"
+"""
 [other]
 notes = "Revised entropy version of AQUA (Haldemann et al. 2020). Corrects a sign error in the Mazevet et al. 2019 free energy entropy term using the Mazevet et al. 2021 revision. Adds superionic phase data from French et al. 2016 (region 5). Table cut at 60000 K. Published in A&A 708, A324 (2026)."
 

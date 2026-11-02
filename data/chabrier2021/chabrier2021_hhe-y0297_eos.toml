@@ -3,9 +3,10 @@ unique_id = "chabrier2021"
 [science]
 material = "hydrogen-helium mixture"
 formula = "H-He"
-phase = "Y=0.297"
-physical_state = "fluid/plasma"
+mixture = true
+physical_state = ["fluid", "plasma"]
 method = "tabulated H/He EOS including non-ideal H-He interaction correction"
+notes = "Helium mass fraction Y=0.297. "
 
 [composition]
 helium_mass_fraction = 0.297

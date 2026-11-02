@@ -3,8 +3,7 @@ unique_id = "chabrier2019"
 [science]
 material = "hydrogen"
 formula = "H"
-phase = "fluid/plasma"
-physical_state = "fluid/plasma"
+physical_state = ["fluid", "plasma"]
 method = "wide-range composite tabulated EOS"
 
 [description]

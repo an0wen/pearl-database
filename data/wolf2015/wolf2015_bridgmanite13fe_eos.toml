@@ -3,10 +3,9 @@ unique_id = "wolf2015"
 [science]
 material = "magnesium-iron metasilicate"
 formula = "(Mg0.87Fe0.13)SiO3"
-mixture = true
-phase = "bridgmanite"
+mixture = false
 physical_state = "solid"
-crystal = "perovskite"
+phase = "bridgmanite"
 method = "XRD"
 
 [description]

@@ -28,6 +28,11 @@ def generate(output=OUTPUT):
             note = schema.get('sections', {}).get(section, {}).get('description')
             if note:
                 lines += [note, '']
+            allowed = schema.get('sections', {}).get(section, {}).get('allowed_names', [])
+            if allowed:
+                lines += ['Allowed parameter names (case-sensitive):', '']
+                lines += [f'* ``{name}``' for name in allowed]
+                lines.append('')
             if not fields:
                 continue
             lines += ['.. list-table::', '   :header-rows: 1', '   :class: schema-fields', '',

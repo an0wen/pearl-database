@@ -3,9 +3,8 @@ unique_id = "sakai2016"
 [science]
 material = "magnesium metasilicate"
 formula = "MgSiO3"
-phase = "post-perovskite"
-crystal = "post-perovskite"
 physical_state = "solid"
+phase = "post-perovskite"
 method = "DFT"
 
 [description]

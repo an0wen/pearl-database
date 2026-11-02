@@ -3,9 +3,9 @@ unique_id = "oganov2004"
 [science]
 material = "magnesium metasilicate"
 formula = "MgSiO3"
-phase = "bridgmanite"
-crystal = "Pbnm"
 physical_state = "solid"
+phase = "bridgmanite"
+space_group = "Pbnm"
 method = "GGA PAW DFT"
 
 [description]
@@ -48,11 +48,6 @@ source = "Magrathea EOSlist.cpp"
 magrathea_name = "Brg (Oganov)"
 magrathea_eqntype = 2
 notes = "Magrathea labels this the default bridgmanite/perovskite MgSiO3 EOS from Oganov & Ono 2004, Nature, GGA. Its V0=25.206 cm^3/mol is reproduced by converting the reported Table 2 GGA Pbnm cell volume 167.42 Angstrom^3 with Z=4."
-
-[provenance]
-source_location = "Table 2, p. 447"
-volume_conversion = "Pbnm MgSiO3 perovskite has Z=4 formula units per conventional cell. V_m = (167.42 Angstrom^3 / 4) * N_A * 1e-30 m^3/Angstrom^3, using exact N_A = 6.02214076e23 mol^-1."
-thermal_parameter_sources = "Oganov & Ono 2004 cites Oganov, Brodholt & Price 2001 Nature 411, 934-937 and Earth Planet. Sci. Lett. 184, 555-560 for MgSiO3 perovskite elasticity and thermal EOS. The 2004 paper itself does not print the Magrathea theta_0/gamma parameter set."
 
 [other]
 notes = "The GGA parameter set is curated because Magrathea explicitly uses the GGA Oganov & Ono 2004 bridgmanite EOS as its default. The LDA Table 2 alternative (V0=163.35 Angstrom^3, K0=259.82 GPa, K0'=4.060) is not stored as a separate EOS."

@@ -9,7 +9,6 @@ physical_state = "solid"
 space_group = "P4_2/nmc"
 type = "experiment"
 method = "externally heated DAC synchrotron powder XRD"
-setup = "Polycrystalline H2O in an externally heated diamond-anvil cell; ruby R1 fluorescence pressure gauge; K-type thermocouple; in situ synchrotron powder XRD at ESRF ID09A; Le Bail lattice refinement with EXPGUI-GSAS; EOS fits with EOSFit 5.2."
 
 [validity]
 min_p = 1.26e9
@@ -21,15 +20,6 @@ max_v = 1.31249e-5
 min_rho = 1372.6
 max_rho = 1475.26
 range_type = "curator-calculated extrema of the 45 ice VI rows in Table I; this is the source-data/calibration range, not an author-recommended extrapolation range"
-
-[provenance]
-source_location = "Table I, PDF pages 3-4 (article pages 104505-2 to 104505-3), ice VI section"
-raw_file = "bezacier2014_icevi_table1_thermo_raw.dat"
-standardized_file = "bezacier2014_icevi_thermo.dat"
-conversion_script = "bezacier2014_icevi_thermo.py"
-transcription_status = "manually transcribed from the PDF text layer and checked against the rendered Table I"
-row_count = 45
-column_order = ["rho[kg/m^3]", "drho[kg/m^3]", "P[Pa]", "dP[Pa]", "T[K]", "dT[K]", "V[m^3/mol]", "dV[m^3/mol]"]
 
 [conversion]
 unit_cell_Z = 10
@@ -50,7 +40,6 @@ header = "rho[kg/m^3]"
 unit = "kg/m^3"
 status = "derived"
 description = "Density calculated from the standardized molar volume."
-provenance = "rho = M_H2O / V using adopted M_H2O = 18.01528e-3 kg/mol."
 
 [[columns]]
 name = "drho"
@@ -58,7 +47,6 @@ header = "drho[kg/m^3]"
 unit = "kg/m^3"
 status = "derived uncertainty"
 description = "First-order density uncertainty propagated from the reported unit-cell-volume uncertainty only."
-provenance = "drho = rho * dV / V; molar-mass uncertainty is not included."
 
 [[columns]]
 name = "P"

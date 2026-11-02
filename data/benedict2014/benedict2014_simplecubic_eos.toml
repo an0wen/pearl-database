@@ -3,9 +3,9 @@ unique_id = "benedict2014"
 [science]
 material = "carbon"
 formula = "C"
+physical_state = "solid"
 phase = "simple-cubic"
 crystal = "simple cubic"
-physical_state = "solid"
 method = "PBE-GGA DFT cold curves, phonon calculations, and DFT-MD validation"
 
 [description]

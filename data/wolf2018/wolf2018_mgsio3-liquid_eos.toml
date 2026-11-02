@@ -3,8 +3,8 @@ unique_id = "wolf2018"
 [science]
 material = "magnesium metasilicate"
 formula = "MgSiO3"
-phase = "liquid"
 physical_state = "liquid"
+phase = "liquid"
 method = "RTpress fit to classical molecular-dynamics P-V-T-E data of Spera et al. 2011 (S11 model)"
 
 [description]

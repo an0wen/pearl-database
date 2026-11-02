@@ -34,11 +34,14 @@ It skips other file kinds, including phase-boundary TOML files and table content
 Use `--data-dir PATH` to inspect another directory. Exit codes are 0 for complete
 coverage, 1 for undefined fields, and 2 for read or TOML parse errors.
 
-The initial schemas describe the contributor template fields and a few common
-metadata fields. Existing model-specific parameters and extended provenance
-will be reported until their definitions are reviewed and added. No wildcard
-sections silently suppress these reports. The empty EOS `parameters` section
-has guidance but does not declare arbitrary parameter names as known fields.
+EOS parameter names can be registered without descriptions in
+`schemas/eos.toml` under `[sections.parameters]` using
+`allowed_names = ["V_0", "K_0", "K_0_prime"]`. Names are case-sensitive and
+apply only to direct fields in that section; unknown names and nested fields
+are still reported. Fully described `[fields."parameters.name"]` definitions
+can coexist with the list. Templates print the list as comments, and the
+reference documentation includes it. Adding a name does not impose a type,
+unit, example, or required value.
 
 Run `python tests/test_schemas.py` to test the schema tools using temporary
 fixtures. It does not scan repository data. Add `--verbose` for detailed unittest
@@ -47,3 +50,8 @@ results, or use `python -m unittest discover -s tests -p test_schemas.py`.
 Run `python scripts/check_schema_coverage.py` to check actual repository data.
 Select one metadata kind with `--kind source`, `--kind eos`, or `--kind thermo`.
 Omitting the option (or passing `--kind all`) checks all three.
+
+Thermo sections in `schemas/thermo.toml` also accept `allowed_names` lists,
+with the same coverage, template, and documentation behavior. Names containing
+dots register exact nested paths relative to the section (for example
+`rho.unit` under `[sections.columns]`). Existing described fields remain valid.

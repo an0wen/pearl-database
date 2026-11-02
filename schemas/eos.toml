@@ -4,11 +4,12 @@ title = "EOS"
 template_file = "template_label_eos.toml"
 description = "Metadata and model parameters for one equation of state."
 
-[sections.parameters]
-description = "Model-specific EOS and thermal parameters. Prefix uncertainties with d, for example dV_0. Parameter names and units must be documented for the chosen model."
-
 [fields."unique_id"]
-ref = "source:unique_id"
+type = "string"
+description = "Source identifier linking source, EOS, and thermo files."
+unit = "—"
+required = true
+example = "template2026"
 
 [fields."science.material"]
 type = "string"
@@ -34,28 +35,12 @@ required = true
 example = "Fe"
 allow_list = true
 
-[fields."science.phase"]
-type = "string"
-description = "Material phase designation."
-unit = "—"
-required = true
-example = "solid"
-allow_list = true
-
-[fields."science.crystal"]
-type = "string"
-description = "Crystal structure."
+[fields."science.mixture"]
+type = "boolean"
+description = "The chemical formula is that of a free mixture, as opposed to a specific molecule/phase."
 unit = "—"
 required = false
-example = "hcp"
-allow_list = true
-
-[fields."science.method"]
-type = "string"
-description = "Experimental or computational method."
-unit = "—"
-required = false
-example = "DAC"
+example = true
 allow_list = true
 
 [fields."science.physical_state"]
@@ -66,12 +51,140 @@ required = false
 example = "solid"
 allow_list = true
 
+[fields."science.phase"]
+type = "string"
+description = "Material phase name."
+unit = "—"
+required = false
+example = "olivine"
+allow_list = true
+
+[fields."science.crystal"]
+type = "string"
+description = "Crystal structure."
+unit = "—"
+required = false
+example = "hcp"
+allow_list = true
+
+[fields."science.space_group"]
+type = "string"
+description = "Complete description of the internal symmetry of the crystal."
+unit = "—"
+required = false
+example = "Pbcn"
+allow_list = true
+
+[fields."science.mineral"]
+type = "string"
+description = "Mineral from which the sample was obtained."
+unit = "—"
+required = false
+example = "olivine"
+allow_list = true
+
+[fields."science.method"]
+type = "string"
+description = "Experimental or computational method."
+unit = "—"
+required = false
+example = "DAC"
+allow_list = true
+
+[fields."science.notes"]
+type = "string"
+description = "Any notes about the scientific description of the EOS."
+unit = "—"
+required = false
+example = "The chemical formula is in weight percent."
+allow_list = false
+
+[fields."validity.min_p"]
+type = "float"
+description = "Minimum pressure of the EOS validity range."
+unit = "Pa"
+required = false
+example = 1.0
+
+[fields."validity.max_p"]
+type = "float"
+description = "Maximum pressure of the EOS validity range."
+unit = "Pa"
+required = false
+example = 1000000000.0
+
+[fields."validity.min_t"]
+type = "float"
+description = "Minimum temperature of the EOS validity range."
+unit = "K"
+required = false
+example = 300.0
+
+[fields."validity.max_t"]
+type = "float"
+description = "Maximum temperature of the EOS validity range."
+unit = "K"
+required = false
+example = 1200.0
+
+[fields."validity.min_rho"]
+type = "float"
+description = "Minimum density of the EOS validity range."
+unit = "kg/m^3"
+required = false
+example = 1000.0
+
+[fields."validity.max_rho"]
+type = "float"
+description = "Maximum density of the EOS validity range."
+unit = "kg/m^3"
+required = false
+example = 16000.0
+
+[fields."validity.min_v"]
+type = "float"
+description = "Minimum molar volume of the EOS validity range."
+unit = "m^3/mol"
+required = false
+example = 1e-5
+
+[fields."validity.max_v"]
+type = "float"
+description = "Maximum molar volume of the EOS validity range."
+unit = "m^3/mol"
+required = false
+example = 2e-5
+
+[fields."validity.range_type"]
+type = "string"
+description = "How the validity range was obtained."
+unit = "—"
+required = false
+example = "Range of fitted data."
+
+[fields."validity.conversions"]
+type = "string"
+description = "Conversions of units to fill all fields."
+unit = "—"
+required = false
+example = "Density derived from V using adopted molar mass 0.01 kg/mol."
+
+[fields."validity.notes"]
+type = "string"
+description = "Other notes."
+unit = "—"
+required = false
+example = "Validity range not recommended by the author."
+
 [fields."description.type"]
 type = "string"
 description = "EOS representation, for example fit or tabulated."
 unit = "—"
 required = true
 example = "fit"
+
+[sections.description]
+description = "Description of the EOS in terms of type and methodology. A few fields are provided, but a full list is given at the end of this section."
 
 [fields."description.cold_type"]
 type = "string"
@@ -101,47 +214,139 @@ unit = "K"
 required = false
 example = 300.0
 
-[fields."validity.min_p"]
-type = "float"
-description = "Minimum pressure of the EOS validity range."
-unit = "Pa"
-required = false
-example = 10000000000.0
+[sections.parameters]
+description = "Model-specific EOS and thermal parameters. Prefix uncertainties with d, for example dV_0. Allowed parameter names are listed below; descriptions and units are optional schema metadata."
+allowed_names = [
+    "A",
+    "A_1",
+    "A_A",
+    "A_B",
+    "B",
+    "B_0",
+    "B_0_prime",
+    "B_1",
+    "B_A",
+    "B_B",
+    "E_0",
+    "E_0_basis",
+    "E_0_status",
+    "K_0",
+    "K_0_Fe",
+    "K_0_O",
+    "K_0_prime",
+    "K_0_prime_Fe",
+    "K_0_prime_O",
+    "K_0_prime_prime",
+    "K_0_prime_status",
+    "K_0_status",
+    "K_2500",
+    "K_2500_prime",
+    "K_inf_prime",
+    "P_0",
+    "T_0",
+    "T_C",
+    "U_0",
+    "V_0",
+    "V_0_Fe",
+    "V_0_O",
+    "V_0_basis",
+    "V_0_cell",
+    "V_0_status",
+    "V_2500",
+    "V_e",
+    "V_gamma_ref",
+    "V_p",
+    "Z",
+    "Z_status",
+    "a",
+    "a_0",
+    "a_0_status",
+    "a_0_unit",
+    "a_s",
+    "alpha_0",
+    "alpha_V",
+    "alpha_V_status",
+    "b",
+    "b_0",
+    "b_1",
+    "b_2",
+    "b_3",
+    "b_4",
+    "b_definition",
+    "b_units",
+    "beta",
+    "beta_status",
+    "c",
+    "dE_0",
+    "dK_0",
+    "dK_0_prime",
+    "dK_dT_P",
+    "dK_dT_at_P",
+    "dK_prime_dT_at_P",
+    "dV_0",
+    "dV_0_cell",
+    "dalpha_0",
+    "dalpha_V",
+    "db_0",
+    "db_1",
+    "db_2",
+    "db_3",
+    "db_4",
+    "dgamma_0",
+    "dgamma_0_prime",
+    "dq",
+    "drho_0",
+    "dtheta_0",
+    "e_0",
+    "g",
+    "gamma_0",
+    "gamma_0_prime",
+    "gamma_0_prime_definition",
+    "gamma_0_status",
+    "gamma_inf",
+    "gamma_inf_status",
+    "k",
+    "kappa",
+    "m",
+    "m_1",
+    "m_2",
+    "m_anh",
+    "m_rt",
+    "m_rt_status",
+    "m_status",
+    "n_atoms",
+    "n_atoms_status",
+    "phi_0",
+    "pressure_shift",
+    "q",
+    "q_debye",
+    "rho_0",
+    "theta_0",
+    "theta_01",
+    "theta_02",
+    "theta_0_status",
+    "theta_1",
+    "theta_1_0",
+    "theta_2",
+    "theta_A_0",
+    "theta_B_0",
+    "theta_E",
+    "theta_E_status",
+]
 
-[fields."validity.max_p"]
-type = "float"
-description = "Maximum pressure of the EOS validity range."
-unit = "Pa"
+[fields."validation.status"]
+type = "string"
+description = ""
+unit = "-"
 required = false
-example = 20000000000.0
+example = ""
 
-[fields."validity.min_t"]
-type = "float"
-description = "Minimum temperature of the EOS validity range."
-unit = "K"
+[fields."validation.notes"]
+type = "string"
+description = ""
+unit = "-"
 required = false
-example = 300.0
-
-[fields."validity.max_t"]
-type = "float"
-description = "Maximum temperature of the EOS validity range."
-unit = "K"
-required = false
-example = 600.0
-
-[fields."validity.min_rho"]
-type = "float"
-description = "Minimum density of the EOS validity range."
-unit = "kg/m^3"
-required = false
-example = 8000.0
-
-[fields."validity.max_rho"]
-type = "float"
-description = "Maximum density of the EOS validity range."
-unit = "kg/m^3"
-required = false
-example = 16000.0
+example = ""
 
 [fields."other.notes"]
 type = "string"

@@ -1,13 +1,14 @@
 unique_id = "sokolova2022"
 
 [science]
-material = "clinoenstatite"
+material = "magnesium metasilicate"
 formula = "MgSiO3"
-phase = "clinoenstatite"
-crystal = "P2_1/c"
 physical_state = "solid"
-method = "Experimental Compilation"
+phase = "lp-clinoenstatite"
+crystal = "monoclinic"
+space_group = "P2_1/c"
 mineral = "clinopyroxene"
+method = "Experimental Compilation"
 
 [description]
 type = "fit"

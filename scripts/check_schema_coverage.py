@@ -32,7 +32,9 @@ def check(data_dir, kind='all'):
             print(f'ERROR {path}: {error}')
             errors += 1
             continue
-        known = schemas[kind]['fields']
+        known = set(schemas[kind]['fields'])
+        for section, definition in schemas[kind].get('sections', {}).items():
+            known.update(f'{section}.{name}' for name in definition.get('allowed_names', []))
         # A declared child implies its parent table is known, even if empty.
         for field in sorted(set(field_paths(data))):
             if (field not in known

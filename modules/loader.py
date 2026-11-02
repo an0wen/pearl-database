@@ -56,7 +56,7 @@ def load_single_thermo(path_dat: Path) -> pd.DataFrame:
             else:
                 df[column_name] = value
 
-            # useful provenance fields
+            # useful metadata fields
             # df["table_path"] = str(path_dat)
             # df["table_name"] = path_dat.stem
 

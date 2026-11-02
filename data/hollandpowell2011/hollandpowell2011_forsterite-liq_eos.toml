@@ -3,10 +3,8 @@ unique_id = "hollandpowell2011"
 [science]
 material = "magnesium orthosilicate"
 formula = "Mg2SiO4"
-phase = "forsterite"
 physical_state = "liquid"
-crystal = "orthorhombic"
-mineral = "olivine"
+phase = "liquid"
 
 [description]
 type = "fit"

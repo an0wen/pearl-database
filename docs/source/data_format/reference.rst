@@ -4,11 +4,11 @@ Data file reference
 ===================
 
 These tables describe source, EOS, and thermo metadata TOML files.
-Values shown are examples, not defaults. Required means the field must be present;
-type and format describe its contents. This page does not validate scientific accuracy.
+Values shown are examples, not defaults.
 
-The schema coverage checker reports data fields absent from these definitions.
-Model-specific fields not yet defined in the schemas are reported for review.
+Required means the field must be present. We try to keep a minimum number of required fields to encourage new entries, and update later if necessary.
+
+You can run ``python scripts/check_schema_coverage.py`` to verify that all entries existing in the database are covered by the schemas described below.
 
 .. contents:: On this page
    :local:
@@ -437,33 +437,139 @@ science
      - —
      - Yes
      - ``"Fe"``
-   * - ``phase``
-     - Material phase designation.
-     - string or list of string
-     - —
-     - Yes
-     - ``"solid"``
-   * - ``crystal``
-     - Crystal structure.
-     - string or list of string
+   * - ``mixture``
+     - The chemical formula is that of a free mixture, as opposed to a specific molecule/phase.
+     - boolean or list of boolean
      - —
      - No
-     - ``"hcp"``
-   * - ``method``
-     - Experimental or computational method.
-     - string or list of string
-     - —
-     - No
-     - ``"DAC"``
+     - ``true``
    * - ``physical_state``
      - Physical state of the material.
      - string or list of string
      - —
      - No
      - ``"solid"``
+   * - ``phase``
+     - Material phase name.
+     - string or list of string
+     - —
+     - No
+     - ``"olivine"``
+   * - ``crystal``
+     - Crystal structure.
+     - string or list of string
+     - —
+     - No
+     - ``"hcp"``
+   * - ``space_group``
+     - Complete description of the internal symmetry of the crystal.
+     - string or list of string
+     - —
+     - No
+     - ``"Pbcn"``
+   * - ``mineral``
+     - Mineral from which the sample was obtained.
+     - string or list of string
+     - —
+     - No
+     - ``"olivine"``
+   * - ``method``
+     - Experimental or computational method.
+     - string or list of string
+     - —
+     - No
+     - ``"DAC"``
+   * - ``notes``
+     - Any notes about the scientific description of the EOS.
+     - string
+     - —
+     - No
+     - ``"The chemical formula is in weight percent."``
+
+validity
+~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :class: schema-fields
+
+   * - Field
+     - Description
+     - Accepted values
+     - Unit
+     - Required
+     - Example
+   * - ``min_p``
+     - Minimum pressure of the EOS validity range.
+     - float
+     - Pa
+     - No
+     - ``1.0``
+   * - ``max_p``
+     - Maximum pressure of the EOS validity range.
+     - float
+     - Pa
+     - No
+     - ``1000000000.0``
+   * - ``min_t``
+     - Minimum temperature of the EOS validity range.
+     - float
+     - K
+     - No
+     - ``300.0``
+   * - ``max_t``
+     - Maximum temperature of the EOS validity range.
+     - float
+     - K
+     - No
+     - ``1200.0``
+   * - ``min_rho``
+     - Minimum density of the EOS validity range.
+     - float
+     - kg/m^3
+     - No
+     - ``1000.0``
+   * - ``max_rho``
+     - Maximum density of the EOS validity range.
+     - float
+     - kg/m^3
+     - No
+     - ``16000.0``
+   * - ``min_v``
+     - Minimum molar volume of the EOS validity range.
+     - float
+     - m^3/mol
+     - No
+     - ``1e-05``
+   * - ``max_v``
+     - Maximum molar volume of the EOS validity range.
+     - float
+     - m^3/mol
+     - No
+     - ``2e-05``
+   * - ``range_type``
+     - How the validity range was obtained.
+     - string
+     - —
+     - No
+     - ``"Range of fitted data."``
+   * - ``conversions``
+     - Conversions of units to fill all fields.
+     - string
+     - —
+     - No
+     - ``"Density derived from V using adopted molar mass 0.01 kg/mol."``
+   * - ``notes``
+     - Other notes.
+     - string
+     - —
+     - No
+     - ``"Validity range not recommended by the author."``
 
 description
 ~~~~~~~~~~~
+
+Description of the EOS in terms of type and methodology. A few fields are provided, but a full list is given at the end of this section.
 
 .. list-table::
    :header-rows: 1
@@ -506,8 +612,8 @@ description
      - No
      - ``300.0``
 
-validity
-~~~~~~~~
+validation
+~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -519,42 +625,18 @@ validity
      - Unit
      - Required
      - Example
-   * - ``min_p``
-     - Minimum pressure of the EOS validity range.
-     - float
-     - Pa
+   * - ``status``
+     - 
+     - string
+     - -
      - No
-     - ``10000000000.0``
-   * - ``max_p``
-     - Maximum pressure of the EOS validity range.
-     - float
-     - Pa
+     - ``""``
+   * - ``notes``
+     - 
+     - string
+     - -
      - No
-     - ``20000000000.0``
-   * - ``min_t``
-     - Minimum temperature of the EOS validity range.
-     - float
-     - K
-     - No
-     - ``300.0``
-   * - ``max_t``
-     - Maximum temperature of the EOS validity range.
-     - float
-     - K
-     - No
-     - ``600.0``
-   * - ``min_rho``
-     - Minimum density of the EOS validity range.
-     - float
-     - kg/m^3
-     - No
-     - ``8000.0``
-   * - ``max_rho``
-     - Maximum density of the EOS validity range.
-     - float
-     - kg/m^3
-     - No
-     - ``16000.0``
+     - ``""``
 
 other
 ~~~~~
@@ -579,7 +661,125 @@ other
 parameters
 ~~~~~~~~~~
 
-Model-specific EOS and thermal parameters. Prefix uncertainties with d, for example dV_0. Parameter names and units must be documented for the chosen model.
+Model-specific EOS and thermal parameters. Prefix uncertainties with d, for example dV_0. Allowed parameter names are listed below; descriptions and units are optional schema metadata.
+
+Allowed parameter names (case-sensitive):
+
+* ``A``
+* ``A_1``
+* ``A_A``
+* ``A_B``
+* ``B``
+* ``B_0``
+* ``B_0_prime``
+* ``B_1``
+* ``B_A``
+* ``B_B``
+* ``E_0``
+* ``E_0_basis``
+* ``E_0_status``
+* ``K_0``
+* ``K_0_Fe``
+* ``K_0_O``
+* ``K_0_prime``
+* ``K_0_prime_Fe``
+* ``K_0_prime_O``
+* ``K_0_prime_prime``
+* ``K_0_prime_status``
+* ``K_0_status``
+* ``K_2500``
+* ``K_2500_prime``
+* ``K_inf_prime``
+* ``P_0``
+* ``T_0``
+* ``T_C``
+* ``U_0``
+* ``V_0``
+* ``V_0_Fe``
+* ``V_0_O``
+* ``V_0_basis``
+* ``V_0_cell``
+* ``V_0_status``
+* ``V_2500``
+* ``V_e``
+* ``V_gamma_ref``
+* ``V_p``
+* ``Z``
+* ``Z_status``
+* ``a``
+* ``a_0``
+* ``a_0_status``
+* ``a_0_unit``
+* ``a_s``
+* ``alpha_0``
+* ``alpha_V``
+* ``alpha_V_status``
+* ``b``
+* ``b_0``
+* ``b_1``
+* ``b_2``
+* ``b_3``
+* ``b_4``
+* ``b_definition``
+* ``b_units``
+* ``beta``
+* ``beta_status``
+* ``c``
+* ``dE_0``
+* ``dK_0``
+* ``dK_0_prime``
+* ``dK_dT_P``
+* ``dK_dT_at_P``
+* ``dK_prime_dT_at_P``
+* ``dV_0``
+* ``dV_0_cell``
+* ``dalpha_0``
+* ``dalpha_V``
+* ``db_0``
+* ``db_1``
+* ``db_2``
+* ``db_3``
+* ``db_4``
+* ``dgamma_0``
+* ``dgamma_0_prime``
+* ``dq``
+* ``drho_0``
+* ``dtheta_0``
+* ``e_0``
+* ``g``
+* ``gamma_0``
+* ``gamma_0_prime``
+* ``gamma_0_prime_definition``
+* ``gamma_0_status``
+* ``gamma_inf``
+* ``gamma_inf_status``
+* ``k``
+* ``kappa``
+* ``m``
+* ``m_1``
+* ``m_2``
+* ``m_anh``
+* ``m_rt``
+* ``m_rt_status``
+* ``m_status``
+* ``n_atoms``
+* ``n_atoms_status``
+* ``phi_0``
+* ``pressure_shift``
+* ``q``
+* ``q_debye``
+* ``rho_0``
+* ``theta_0``
+* ``theta_01``
+* ``theta_02``
+* ``theta_0_status``
+* ``theta_1``
+* ``theta_1_0``
+* ``theta_2``
+* ``theta_A_0``
+* ``theta_B_0``
+* ``theta_E``
+* ``theta_E_status``
 
 Thermo
 ------
@@ -611,6 +811,13 @@ Top-level fields
 science
 ~~~~~~~
 
+Allowed parameter names (case-sensitive):
+
+* ``composition_details``
+* ``mixture``
+* ``space_group``
+* ``type``
+
 .. list-table::
    :header-rows: 1
    :class: schema-fields
@@ -640,11 +847,11 @@ science
      - Yes
      - ``"Fe"``
    * - ``phase``
-     - Material phase designation.
+     - Material phase name.
      - string or list of string
      - —
-     - Yes
-     - ``"solid"``
+     - No
+     - ``"olivine"``
    * - ``crystal``
      - Crystal structure.
      - string or list of string
@@ -667,6 +874,16 @@ science
 validity
 ~~~~~~~~
 
+Allowed parameter names (case-sensitive):
+
+* ``max_V``
+* ``max_v``
+* ``max_volume_per_atom``
+* ``min_V``
+* ``min_v``
+* ``min_volume_per_atom``
+* ``range_type``
+
 .. list-table::
    :header-rows: 1
    :class: schema-fields
@@ -682,13 +899,13 @@ validity
      - float
      - Pa
      - No
-     - ``10000000000.0``
+     - ``1.0``
    * - ``max_p``
      - Maximum pressure of the thermodynamic dataset.
      - float
      - Pa
      - No
-     - ``20000000000.0``
+     - ``1000000000.0``
    * - ``min_t``
      - Minimum temperature of the thermodynamic dataset.
      - float
@@ -700,13 +917,13 @@ validity
      - float
      - K
      - No
-     - ``600.0``
+     - ``1200.0``
    * - ``min_rho``
      - Minimum density of the thermodynamic dataset.
      - float
      - kg/m^3
      - No
-     - ``8000.0``
+     - ``1000.0``
    * - ``max_rho``
      - Maximum density of the thermodynamic dataset.
      - float
@@ -716,6 +933,10 @@ validity
 
 other
 ~~~~~
+
+Allowed parameter names (case-sensitive):
+
+* ``usedin``
 
 .. list-table::
    :header-rows: 1
@@ -736,6 +957,22 @@ other
 
 data
 ~~~~
+
+Allowed parameter names (case-sensitive):
+
+* ``column_order``
+* ``conversion_script``
+* ``data_status``
+* ``missing_value``
+* ``raw_file``
+* ``row_count``
+* ``row_order``
+* ``source_file``
+* ``source_location``
+* ``source_product``
+* ``status``
+* ``temperature_column_included``
+* ``temperature_condition``
 
 .. list-table::
    :header-rows: 1
@@ -759,3 +996,108 @@ data
      - —
      - No
      - ``"template2026_label_thermo.dat"``
+
+columns
+~~~~~~~
+
+Allowed parameter names (case-sensitive):
+
+* ``P.conversion``
+* ``P.header``
+* ``P.reported_unit``
+* ``P.source_column``
+* ``P.status``
+* ``P.unit``
+* ``V.conversion``
+* ``V.header``
+* ``V.source_column``
+* ``V.status``
+* ``V.unit``
+* ``V_cell.notes``
+* ``V_cell.status``
+* ``V_cell.unit``
+* ``conversion``
+* ``dP.conversion``
+* ``dP.header``
+* ``dP.notes``
+* ``dP.reported_unit``
+* ``dP.source_column``
+* ``dP.status``
+* ``dP.unit``
+* ``description``
+* ``drho.reported_unit``
+* ``drho.status``
+* ``drho.unit``
+* ``header``
+* ``name``
+* ``original_name``
+* ``original_unit``
+* ``rho.conversion``
+* ``rho.header``
+* ``rho.reported_unit``
+* ``rho.status``
+* ``rho.unit``
+* ``source_column``
+* ``source_location``
+* ``status``
+* ``unit``
+
+conversion
+~~~~~~~~~~
+
+Allowed parameter names (case-sensitive):
+
+* ``avogadro_constant``
+* ``avogadro_constant_status``
+* ``cell_formula_units``
+* ``density_conversion``
+* ``density_equation``
+* ``density_uncertainty_equation``
+* ``electron_volt_joule``
+* ``energy``
+* ``molar_mass``
+* ``molar_mass_status``
+* ``molar_mass_unit``
+* ``molar_volume_equation``
+* ``uncertainty_conversion``
+* ``unit_cell_Z``
+* ``unit_cell_Z_note``
+* ``unit_cell_Z_status``
+* ``volume``
+* ``volume_conversion``
+
+dataset
+~~~~~~~
+
+Allowed parameter names (case-sensitive):
+
+* ``column_order``
+* ``conversion_script``
+* ``phase_assignment_status``
+* ``raw_file``
+* ``row_count``
+* ``row_selection``
+* ``source_location``
+* ``standardized_file``
+* ``temperature_column_included``
+* ``temperature_condition``
+* ``type``
+
+derived
+~~~~~~~
+
+Allowed parameter names (case-sensitive):
+
+* ``V``
+* ``molar_mass``
+* ``rho``
+
+uncertainty
+~~~~~~~~~~~
+
+Allowed parameter names (case-sensitive):
+
+* ``dP``
+* ``dT``
+* ``dV_cell``
+* ``status``

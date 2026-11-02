@@ -6,7 +6,7 @@ formula = "SiO2"
 physical_state = "solid"
 phase = "stishovite"
 crystal = "rutile-type"
-space_group = "P42/mnm"
+space_group = "P4_2/mnm"
 method = ["DFT", "quasi-harmonic approximation"]
 
 [description]
@@ -26,10 +26,6 @@ equations = [
   "F(V,T) = F_T0(V) + F_th(V,T)",
 ]
 
-[setup]
-summary = "VASP 5.4.4 PAW/PBE-GGA calculations with Phonopy quasi-harmonic lattice dynamics; generalized rescaling was applied before final P-V-T-F regression."
-phase_specific = "LD supercell 3x3x4."
-
 [source_data]
 raw_file = "li2023_sio2_thermo_raw.xlsx"
 sheet = "TVPF"
@@ -46,7 +42,7 @@ min_v = 1.10855e-5
 max_v = 1.37561e-5
 min_rho = 4.36783e+3
 max_rho = 5.42008e+3
-density_status = "derived from V using adopted molar mass 0.0600843 kg/mol"
+conversions = "Density derived from V using adopted molar mass 0.0600843 kg/mol."
 
 [parameters]
 V_0 = 1.401e-5

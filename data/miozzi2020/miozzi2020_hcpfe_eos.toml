@@ -3,9 +3,9 @@ unique_id = "miozzi2020"
 [science]
 material = "iron"
 formula = "Fe"
+physical_state = "solid"
 phase = "epsilon"
 crystal = "hcp"
-physical_state = "solid"
 method = "DAC"
 
 [description]

@@ -3,9 +3,9 @@ unique_id = "ono2005"
 [science]
 material = "magnesium metasilicate"
 formula = "MgSiO3"
-phase = "post-perovskite"
-crystal = "Cmcm"
 physical_state = "solid"
+phase = "post-perovskite"
+space_group = "Cmcm"
 method = "GGA PAW DFT and ab initio molecular dynamics"
 
 [description]
@@ -60,13 +60,6 @@ c = 3.86e-12
 a = 1.17e-5
 b = 3.09e-10
 c = 0.0
-
-[provenance]
-source_location = "Table 3 and Section 2.2, p. 918"
-static_eos_source = "Oganov & Ono 2004, Nature 430, 445-448 (paper ref. 27)"
-pressure_shift_source = "Oganov et al. 2001 (paper ref. 40)"
-volume_conversion = "For post-perovskite MgSiO3, the paper states that a 4x1x2 CaIrO3-type supercell contains 160 atoms. MgSiO3 has 5 atoms per formula unit, so the supercell contains 32 formula units; divided by 8 crystallographic cells, this gives Z=4 formula units per Cmcm cell. Molar volume was calculated as V_m = (V_cell/Z) * N_A * 1e-30 m^3/Angstrom^3, using exact N_A = 6.02214076e23 mol^-1."
-notes = "Ono & Oganov 2005 combine the static EOS of ref. 27 with their calculated gamma(V) to construct the high-temperature Mie-Gruneisen EOS. The thermal model is described as valid in the classical high-temperature regime of the D'' layer; Table 3 notes that the thermal-expansion representation is valid above the Debye temperature (~1500 K)."
 
 [reported_values]
 V_2500_cell_angstrom3 = 175.097

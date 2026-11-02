@@ -3,8 +3,8 @@ unique_id = "bezacier2014"
 [science]
 material = "water"
 formula = "H2O"
-phase = "ice-VII"
 physical_state = "solid"
+phase = "ice-VII"
 crystal = "cubic"
 space_group = "Pn-3m"
 method = "externally heated DAC synchrotron powder XRD"
@@ -32,7 +32,6 @@ max_t = 451.2
 min_v = 9.4963e-6
 max_v = 1.1509e-5
 range_type = "curator-calculated extrema of this phase in Table I; interpreted as the experimental data/calibration range of the PVT fit"
-extrapolation_range = "not reported"
 
 [parameters]
 V_0 = 12.49e-6

@@ -3,8 +3,8 @@ unique_id = "dorogokupets2015"
 [science]
 material = "magnesium orthosilicate"
 formula = "Mg2SiO4"
-phase = "forsterite"
 physical_state = "solid"
+phase = "forsterite"
 method = "experimental compilation and simultaneous thermodynamic/P-V-T optimization"
 
 [description]
@@ -47,10 +47,6 @@ cold_pressure = "P0(V) = 3*K_0*X^(-k)*(1-X)*exp(eta*(1-X)); X=(V/V_0)^(1/3); eta
 thermal_free_energy = "Fth = m_1*R*T*ln(1-exp(-theta_1/T)) + m_2*R*T*ln(1-exp(-theta_2/T))"
 theta_volume = "theta = theta_0*x^(-gamma_inf)*exp((gamma_0-gamma_inf)/beta*(1-x^beta)); x=V/V_0"
 gamma_volume = "gamma = gamma_inf + (gamma_0-gamma_inf)*x^beta"
-
-[provenance]
-source_location = "Table 1, p. 175; thermodynamic model equations 1-19, pp. 173-175"
-notes = "Authors simultaneously optimized heat capacity, thermal expansion, adiabatic bulk modulus, and P-V-T measurements. Pressure data from several source studies were recalculated onto the authors' internally consistent pressure scales."
 
 [other]
 notes = "This entry preserves both Einstein characteristic temperatures and multiplicities. Magrathea retains only a reduced subset of these parameters for its implementation; PEARL stores the full Table 1 source parameterization."

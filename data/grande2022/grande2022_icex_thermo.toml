@@ -59,12 +59,5 @@ status = "converted"
 source_column = "Volume (A^3)"
 conversion = "V_molar = V_cell_A3 * 1e-30 * N_A / Z"
 
-[conversion_provenance]
-N_A = 6.02214076e23
-Z = 2
-Z_status = "reported/supported crystallographic cell content: Supplementary Information states two molecules per cubic ice-VII and ice-X unit cell; the mapped primitive VIIt cell contains two H2O formula units"
-molar_mass = 18.01528e-3
-molar_mass_unit = "kg/mol"
-
 [other]
 notes = "Table 4 states that all ice volumes were indexed by Le Bail extraction assuming a bcc Pn-3m cell. The standardized molar volume therefore uses Z=2 for the indexed cell. Temperature is intentionally metadata-only rather than a repeated 300 K column because the source does not tabulate a temperature for each pressure-volume measurement."

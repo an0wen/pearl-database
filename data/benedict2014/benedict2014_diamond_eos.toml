@@ -3,9 +3,9 @@ unique_id = "benedict2014"
 [science]
 material = "carbon"
 formula = "C"
+physical_state = "solid"
 phase = "diamond"
 crystal = "diamond cubic"
-physical_state = "solid"
 method = "PBE-GGA DFT cold curves, phonon calculations, and DFT-MD validation"
 
 [description]
@@ -67,9 +67,11 @@ quadratic_correction = "F_corr = -0.5 * alpha(V) * T^2 * k_B per atom; alpha(V)=
 range_type = "direct diamond DFT-MD validation domain stated by authors"
 min_t = 2000.0
 max_t = 9000.0
-min_volume_per_atom = 3.0e-30
-max_volume_per_atom = 5.6e-30
-
+min_v = 1.8477899079015e-6
+max_v = 3.24611741244608e-6
+# min_volume_per_atom = 3.06832733
+# max_volume_per_atom = 5.39030478
+conversions = "V converted from angstrom^3/atom to m^3/mol using 1 atom/molecule."
 
 [other]
 notes = "For diamond, the nonzero alpha_0 in Table I is the small anharmonic ion-thermal correction inherited from Correa et al. 2008; electronic excitations are essentially zero throughout diamond stability. The direct DFT-MD supplementary table provides validation data, not the primary fit inputs: the free-energy model was constrained by cold curves, phonon DOS, and the small anharmonic correction."

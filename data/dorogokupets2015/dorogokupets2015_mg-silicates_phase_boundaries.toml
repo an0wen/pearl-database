@@ -61,6 +61,3 @@ P = 22e9
 T = 2200.0
 status = "reported calculated triple point"
 
-[provenance]
-source_location = "Fig. 5, Fig. 9, and Discussion, pp. 182-184"
-notes = "Only numerical boundary information explicitly stated in the text is stored. Fig. 5 and Fig. 9 curves were not digitized."

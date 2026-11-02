@@ -3,11 +3,12 @@ unique_id = "sokolova2022"
 [science]
 material = "magnesium metasilicate"
 formula = "MgSiO3"
-phase = "enstatite"
-crystal = "Pbca"
 physical_state = "solid"
-method = "Experimental Compilation"
+phase = "orthoenstatite"
+crystal = "orthorhombic"
+space_group = "Pbca"
 mineral = "orthopyroxene"
+method = "Experimental Compilation"
 
 [description]
 type = "fit"

@@ -3,9 +3,8 @@ unique_id = "luo2024"
 [science]
 material = "iron"
 formula = "Fe"
-phase = "liquid"
 physical_state = "liquid"
-crystal = "n/a"
+phase = "liquid"
 method = "AIMD"
 
 [description]

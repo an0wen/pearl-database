@@ -3,8 +3,8 @@ unique_id = "grande2022"
 [science]
 material = "water"
 formula = "H2O"
-phase = "ice-VII*"
 physical_state = "solid"
+phase = "ice-VII*"
 crystal = "tetragonal"
 space_group = "P-42m"
 method = "diamond-anvil-cell synchrotron powder XRD with CO2-laser melt/recrystallization or annealing; Au pressure marker"
@@ -25,10 +25,8 @@ min_p = 5260000000
 max_p = 30430000000
 min_t = 300.0
 max_t = 300.0
-data_row_count = 83
 range_type = "calculated pressure extrema of Supplementary Table 4 rows assigned to this phase using the nominal final-paper phase boundaries"
-temperature_range_note = "room-temperature isotherm; 300 K is the nominal/reference condition, not a row-resolved measured temperature column"
-extrapolation_range = "not specified by the authors"
+notes = "Room-temperature isotherm; 300 K is the nominal/reference condition, not a row-resolved measured temperature column."
 
 [phase_boundaries]
 transition_from_previous = 5100000000
@@ -59,13 +57,6 @@ dK_0 = "reported fit uncertainty; converted from GPa to Pa"
 K_0_prime = "fitted, reported in Supplementary Fig. 20"
 dK_0_prime = "reported fit uncertainty in Supplementary Fig. 20"
 T_0 = "nominal room-temperature reference condition"
-
-[conversion_provenance]
-unit_cell_to_molar = "V_m = V_cell * 1e-30 * N_A / Z"
-Z = 2
-Z_status = "crystallographic cell-content conversion factor supported by the Supplementary Information"
-molar_mass_used = 18.01528e-3
-molar_mass_unit = "kg/mol"
 
 [other]
 notes = "The 300 K reference is retained for the EOS, but no artificial T column is added to the experimental P-V table because Table 4 does not report row-specific temperatures."

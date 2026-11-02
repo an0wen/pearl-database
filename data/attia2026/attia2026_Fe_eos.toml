@@ -3,6 +3,7 @@ unique_id = "attia2026"
 [science]
 material = "iron"
 formula = "Fe"
+physical_state = ["solid", "liquid"]
 phase = ["alpha-bcc", "delta-bcc", "gamma-fcc", "epsilon-hcp", "liquid"]
 crystal = ["bcc", "fcc", "hcp"]
 method = ["experimental compilation", "DFT", "AIMD", "tabulated"]

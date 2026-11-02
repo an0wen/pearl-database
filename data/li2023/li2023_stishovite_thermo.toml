@@ -9,7 +9,6 @@ crystal = "rutile-type"
 space_group = "P42/mnm"
 type = "simulation"
 method = ["DFT", "quasi-harmonic approximation"]
-setup = "VASP 5.4.4 PAW/PBE-GGA calculations with Phonopy quasi-harmonic lattice dynamics; generalized rescaling was applied before regression. LD supercell 3x3x4."
 
 [data]
 file = "li2023_stishovite_thermo.dat"
@@ -40,7 +39,6 @@ header = "rho[kg/m^3]"
 unit = "kg/m^3"
 status = "derived"
 description = "Density calculated as rho = M_SiO2 / V."
-provenance = "M_SiO2 = 0.0600843 kg/mol adopted from NIST Chemistry WebBook; V is the converted supplementary molar volume."
 
 [[columns]]
 name = "P"

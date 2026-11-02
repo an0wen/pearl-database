@@ -3,9 +3,8 @@ unique_id = "miozzi2018"
 [science]
 material = "silicon carbide"
 formula = "SiC"
-phase = "B3"
-crystal = "zinc blende"
 physical_state = "solid"
+phase = "B3"
 method = "laser-heated DAC synchrotron XRD"
 
 [description]

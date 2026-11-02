@@ -3,10 +3,8 @@ unique_id = "hollandpowell2011"
 [science]
 material = "iron orthosilicate"
 formula = "Fe2SiO4"
-phase = "fayalite"
-crystal = "orthorhombic"
 physical_state = "liquid"
-mineral = "olivine"
+phase = "liquid"
 
 [description]
 type = "fit"

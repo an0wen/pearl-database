@@ -3,9 +3,9 @@ unique_id = "hollandpowell2011"
 [science]
 material = "magnesium metasilicate"
 formula = "Mg2Si2O6"
-phase = "enstatite"
 physical_state = "solid"
-crystal = "Orthorhombic"
+phase = "enstatite"
+crystal = "orthorhombic"
 mineral = "orthopyroxene"
 
 [description]

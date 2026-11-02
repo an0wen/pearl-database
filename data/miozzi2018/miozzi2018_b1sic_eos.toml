@@ -3,9 +3,8 @@ unique_id = "miozzi2018"
 [science]
 material = "silicon carbide"
 formula = "SiC"
-phase = "B1"
-crystal = "rock salt"
 physical_state = "solid"
+phase = "B1"
 method = "laser-heated DAC synchrotron XRD"
 
 [description]

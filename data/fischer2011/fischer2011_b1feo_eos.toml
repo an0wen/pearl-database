@@ -3,9 +3,8 @@ unique_id = "fischer2011"
 [science]
 material = "iron oxide"
 formula = "FeO"
-phase = "wustite"
-crystal = "B1"
 physical_state = "solid"
+phase = "wustite"
 method = "LH-DAC XRD"
 
 [description]

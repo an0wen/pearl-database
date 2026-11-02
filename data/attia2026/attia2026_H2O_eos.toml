@@ -3,8 +3,8 @@ unique_id = "attia2026"
 [science]
 material = "water"
 formula = "H2O"
+physical_state = ["solid", "liquid", "gas", "supercritical"]
 phase = ["ice-Ih", "ice-II", "ice-III", "ice-V", "ice-VI", "ice-VII", "ice-X", "liquid", "gas", "supercritical"]
-crystal = "ice polymorphs Ih-X"
 method = ["tabulated"]
 
 [description]

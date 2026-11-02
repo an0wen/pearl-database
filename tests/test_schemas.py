@@ -64,6 +64,35 @@ class SchemaTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(check(root), 0)
 
+    def test_allowed_parameter_names(self):
+        for kind in ('eos', 'thermo'):
+            schemas = load_schemas()
+            schemas[kind].setdefault('sections', {})['parameters'] = {
+                'allowed_names': ['fixture_only'],
+            }
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                path = root / f'example_{kind}.toml'
+                path.write_text('[parameters]\nfixture_only = 1\n')
+                with patch('check_schema_coverage.load_schemas', return_value=schemas):
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        self.assertEqual(check(root, kind=kind), 0)
+                    path.write_text('[parameters]\nFixture_only = 1\n[parameters.fixture_only]\nnested = 2\n')
+                    output = io.StringIO()
+                    with contextlib.redirect_stdout(output):
+                        self.assertEqual(check(root, kind=kind), 1)
+                    self.assertIn('parameters.Fixture_only', output.getvalue())
+                    self.assertIn('parameters.fixture_only.nested', output.getvalue())
+                with patch('generate_templates.load_schemas', return_value=schemas):
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        generate(root)
+                template = (root / schemas[kind]['template_file']).read_text()
+                self.assertIn('#   fixture_only', template)
+                self.assertNotIn('fixture_only', tomllib.loads(template)['parameters'])
+                with patch('generate_schema_docs.load_schemas', return_value=schemas):
+                    generate_docs(root / 'reference.rst')
+                self.assertIn('* ``fixture_only``', (root / 'reference.rst').read_text())
+
     def test_bad_references_fail_explicitly(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

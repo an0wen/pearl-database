@@ -1,16 +1,12 @@
-# This is a template for an EoS parameter file containing metadata about the EoS parameters for a given material,
-# as well as the validity range of the EoS.
-# The unique_id should match the unique_id in the corresponding *_source.toml file.
-
 unique_id = "dorogokupets2017"  # Unique identifier as defined in the *_source.toml, e.g. "miozzi2020"
 
 [science]
-material = "iron"  # Material name, e.g. "iron"
-formula = "Fe"  # Chemical formula, e.g. "Fe"
-phase = "epsilon"  # Phase
-crystal = "hcp"  # Crystal structure, e.g. "hcp"
+material = "iron"
+formula = "Fe"
 physical_state = "solid"
-method = "Experimental Compilation"  # Experimental or computational method, e.g. "DAC"
+phase = "epsilon"
+crystal = "hcp"
+method = "Experimental Compilation"
 
 [description]
 type = "fit" # Type of EOS, e.g. "fit" or "tabulated"
