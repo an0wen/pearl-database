@@ -1,0 +1,40 @@
+source_id = "hakim2018"
+
+[science]
+material = "iron"
+formula = "Fe"
+physical_state = "solid"
+phase = "epsilon"
+crystal = "hcp"
+method = "Density functional theory (DFT)"
+
+[description]
+type = "fit"
+cold_type = "HolzapfelAP2"
+representation = "pvt"
+thermal_exist = false
+
+[validity]
+range_type = "Calibration interval for the 0 K Holzapfel fit in Section 3.1"
+min_p = 234.4e9
+max_p = 10.0e12
+min_t = 0.0
+max_t = 0.0
+
+[parameters]
+T_0 = 0.0
+V_0 = 4.28575e-6 # m^3/mol
+P_0 = 234.4e9 # Pa
+K_0 = 1145.7e9 # Pa, isothermal bulk modulus at P_0
+dK_0 = 3.6e9 # Pa
+# The paper's dimensionless c_0 and c_2 use the schema keys b_0 and b_2.
+b_0 = 3.19
+db_0 = 0.08
+b_2 = -2.40
+db_2 = 0.05
+
+[equations]
+cold_pressure = "P(V) = P_0 + 3*K_0*X^(-5)*(1-X)*(1+b_2*X*(1-X))*exp(b_0*(1-X)); X = (V/V_0)^(1/3)"
+
+[validation]
+notes = "Section 3.1, Eq. (5). The authors report volume residuals below 1.1% over the fit interval."
