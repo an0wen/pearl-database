@@ -42,7 +42,10 @@ jobs:
             docs/source \
             docs/build/html
 
-      - name: Upload documentation
+      - name: Build contribution page
+        run: python scripts/build_contribute.py docs/build/html/contribute
+
+      - name: Upload documentation and contribution page
         uses: actions/upload-pages-artifact@v4
         with:
           path: docs/build/html

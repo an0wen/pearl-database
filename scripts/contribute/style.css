@@ -1,0 +1,36 @@
+:root {
+  font: 100%/1.55 system-ui, sans-serif;
+  color: #162c33;
+  background: #fff;
+  --accent: #146253;
+  --line: #cedad7;
+}
+* { box-sizing: border-box; }
+main { max-width: 50rem; margin: 3rem auto; padding: 0 1.25rem 3rem; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin-bottom: .65rem; }
+a { color: var(--accent); }
+[role=tablist] { display: flex; flex-wrap: wrap; gap: .4rem; border-bottom: 1px solid var(--line); margin: 2rem 0 1.5rem; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: white; border: 1px solid var(--line); border-radius: .4rem; padding: .35rem .75rem; }
+[role=tab] { border-color: transparent; border-radius: .4rem .4rem 0 0; }
+[role=tab][aria-selected=true] { background: #e5f1ed; color: var(--accent); font-weight: 650; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+details { border-top: 1px solid var(--line); padding: .75rem 0; }
+summary { cursor: pointer; font-weight: 650; }
+.field { margin: .85rem 0; min-width: 0; }
+label { font-weight: 600; overflow-wrap: anywhere; }
+.unit, .hint { color: #455d60; font-size: .9rem; }
+.help { display: inline-block; position: relative; margin-left: .4rem; }
+.help button { border-radius: 50%; padding: 0; width: 1.4rem; height: 1.4rem; font-size: .85rem; }
+.help span { display: none; position: absolute; z-index: 1; top: 100%; inset-inline-end: 0; width: min(15rem, 65vw); padding: .55rem .7rem; border-radius: .35rem; background: #162c33; color: white; font-size: .9rem; overflow-wrap: anywhere; }
+.help:hover span, .help:focus-within span { display: block; }
+input, select, textarea { display: block; width: 100%; padding: .45rem .55rem; border: 1px solid #879d97; border-radius: .35rem; background: white; }
+textarea { min-height: 3rem; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: .55rem; align-items: end; margin: .65rem 0; }
+.row > .field { flex: 1 1 9rem; margin: 0; }
+.row > button { margin-bottom: .1rem; }
+.list-toggle { display: inline-flex; gap: .4rem; align-items: center; font-weight: 400; margin: .25rem 0; }
+.list-toggle input { width: auto; }
+.actions { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+.actions button { background: var(--accent); color: white; border-color: var(--accent); padding: .65rem 1rem; font-weight: 650; }
+.error { color: #a12a23; }
