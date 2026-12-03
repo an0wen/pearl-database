@@ -5,7 +5,7 @@ I
 """
 # Testing source code import
 try:
-    from modules.eosdatabase import EOSDatabase
+    from modules.pearl import PEARL
     from modules.functions import *
     print(f"Source code imported successfully.")
     print()
@@ -16,7 +16,7 @@ except:
 # Testing loading database
 database_fname = "./data"
 try:
-    database = EOSDatabase(database_fname, verbose = 1)
+    database = PEARL(database_fname, verbose = 1)
     print(f"Database located at '{database_fname}' loaded successfully.")
     print()
 except:
