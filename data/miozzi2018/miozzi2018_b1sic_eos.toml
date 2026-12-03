@@ -10,6 +10,7 @@ method = "laser-heated DAC synchrotron XRD"
 [description]
 type = "fit"
 cold_type = "bm3"
+representation = "pvt"
 thermal_exist = true
 thermal_type = "Holland-Powell thermal pressure"
 

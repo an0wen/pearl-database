@@ -11,6 +11,7 @@ method = "NIF ramp compression; Vinet fit to isentrope with Magrathea thermal im
 [description]
 type = "fit"
 cold_type = "Vinet"
+representation = "prhot"
 thermal_exist = true
 thermal_type = "Debye Mie-Gruneisen with Altshuler-form gamma(V), as implemented in Magrathea"
 
