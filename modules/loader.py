@@ -38,10 +38,10 @@ def load_single_thermo(path_dat: Path) -> pd.DataFrame:
     # -----------------------------
 
     for section_name, section in metadata.items():
-        # save unique_id
-        if section_name == "unique_id":
-            unique_id = section
-            df["unique_id"] = unique_id
+        # save source_id
+        if section_name == "source_id":
+            source_id = section
+            df["source_id"] = source_id
 
         # skip non-dictionaries
         if not isinstance(section, dict):
@@ -63,10 +63,10 @@ def load_single_thermo(path_dat: Path) -> pd.DataFrame:
     label = (
         path_dat.stem          # remove .dat
         .replace("_thermo", "") # remove suffix
-        .split("_", 1)[1]       # remove unique_id
+        .split("_", 1)[1]       # remove source_id
     )
     df["label"] = label
-    df["entry"] = unique_id+"_"+label
+    df["entry"] = source_id+"_"+label
 
     return df
 
@@ -98,10 +98,10 @@ def load_single_thermo(path_dat: Path) -> pd.DataFrame:
 #     # -----------------------------
 
 #     for section_name, section in metadata.items():
-#         # save unique_id
-#         if section_name == "unique_id":
-#             unique_id = section
-#             df["unique_id"] = unique_id
+#         # save source_id
+#         if section_name == "source_id":
+#             source_id = section
+#             df["source_id"] = source_id
 
 #         # skip non-dictionaries
 #         if not isinstance(section, dict):
@@ -117,10 +117,10 @@ def load_single_thermo(path_dat: Path) -> pd.DataFrame:
 #     label = (
 #         path_toml.stem          # remove .dat
 #         .replace("_eos", "") # remove suffix
-#         .split("_", 1)[1]       # remove unique_id
+#         .split("_", 1)[1]       # remove source_id
 #     )
 #     df["label"] = label
-#     df["entry"] = unique_id+"_"+label
+#     df["entry"] = source_id+"_"+label
 
 #     return df
 
@@ -185,10 +185,10 @@ def load_eos(dir_data, verbose=0):
         row = {}
 
         for section, content in meta.items():
-            # save unique_id
-            if section == "unique_id":
-                unique_id = content
-                row["unique_id"] = unique_id
+            # save source_id
+            if section == "source_id":
+                source_id = content
+                row["source_id"] = source_id
 
             if not isinstance(content,dict):
                 continue
@@ -204,10 +204,10 @@ def load_eos(dir_data, verbose=0):
         label = (
             path_dat.stem          # remove .dat
             .replace("_eos", "") # remove suffix
-            .split("_", 1)[1]       # remove unique_id
+            .split("_", 1)[1]       # remove source_id
         )
         row["label"] = label
-        row["entry"] = row["unique_id"]+"_"+label
+        row["entry"] = row["source_id"]+"_"+label
 
         rows.append(row)
 

@@ -4,7 +4,7 @@ title = "Thermo"
 template_file = "template_label_thermo.toml"
 description = "Metadata for an accompanying *_thermo.dat thermodynamic table."
 
-[fields."unique_id"]
+[fields."source_id"]
 type = "string"
 description = "Source identifier linking source, EOS, and thermo files."
 unit = "—"

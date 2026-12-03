@@ -4,7 +4,7 @@ title = "Source"
 template_file = "template_source.toml"
 description = "Bibliographic metadata for one publication."
 
-[fields."unique_id"]
+[fields."source_id"]
 type = "string"
 description = "Source identifier linking source, EOS, and thermo files."
 unit = "—"

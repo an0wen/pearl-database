@@ -4,7 +4,7 @@ title = "EOS"
 template_file = "template_label_eos.toml"
 description = "Metadata and model parameters for one equation of state."
 
-[fields."unique_id"]
+[fields."source_id"]
 type = "string"
 description = "Source identifier linking source, EOS, and thermo files."
 unit = "—"

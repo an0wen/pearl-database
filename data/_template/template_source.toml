@@ -2,7 +2,7 @@
 # Values are examples, not automatic defaults.
 # Bibliographic metadata for one publication.
 
-unique_id = "template2026"  # Source identifier linking source, EOS, and thermo files. | Unit: — | Required: yes
+source_id = "template2026"  # Source identifier linking source, EOS, and thermo files. | Unit: — | Required: yes
 citation = "Author et al. (2026)"  # Author-year citation for the publication. | Unit: — | Required: yes
 year = 2026  # Publication year. | Unit: — | Required: yes
 date = "2026-10-23"  # Publication date. | Unit: — | Required: no

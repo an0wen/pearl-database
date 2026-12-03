@@ -1,4 +1,4 @@
-unique_id = "dorogokupets2015"
+source_id = "dorogokupets2015"
 
 [science]
 material = ["magnesium orthosilicate", "magnesium metasilicate", "periclase"]

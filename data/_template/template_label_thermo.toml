@@ -2,7 +2,7 @@
 # Values are examples, not automatic defaults.
 # Metadata for an accompanying *_thermo.dat thermodynamic table.
 
-unique_id = "template2026"  # Source identifier linking source, EOS, and thermo files. | Unit: — | Required: yes
+source_id = "template2026"  # Source identifier linking source, EOS, and thermo files. | Unit: — | Required: yes
 
 [science]
 material = "iron"  # Material name. | Unit: — | Required: yes

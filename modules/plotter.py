@@ -35,13 +35,13 @@ def plot_thermo_rhopt(df_thermo,plt_show=True):
     # Unique datasets
     # ---------------------------------
 
-    unique_ids = sorted(
+    source_ids = sorted(
         df_thermo["entry"]
         .dropna()
         .unique()
     )
 
-    n_ids = len(unique_ids)
+    n_ids = len(source_ids)
 
     print(f"Found {n_ids} entries")
 
@@ -96,7 +96,7 @@ def plot_thermo_rhopt(df_thermo,plt_show=True):
     # Plot each dataset separately
     # ---------------------------------
 
-    for marker, uid in zip(markers, unique_ids):
+    for marker, uid in zip(markers, source_ids):
 
         sub = df_thermo[
             df_thermo["entry"] == uid

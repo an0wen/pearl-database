@@ -34,7 +34,7 @@ Top-level fields
      - Unit
      - Required
      - Example
-   * - ``unique_id``
+   * - ``source_id``
      - Source identifier linking source, EOS, and thermo files.
      - string
      - —
@@ -399,7 +399,7 @@ Top-level fields
      - Unit
      - Required
      - Example
-   * - ``unique_id``
+   * - ``source_id``
      - Source identifier linking source, EOS, and thermo files.
      - string
      - —
@@ -914,7 +914,7 @@ Top-level fields
      - Unit
      - Required
      - Example
-   * - ``unique_id``
+   * - ``source_id``
      - Source identifier linking source, EOS, and thermo files.
      - string
      - —

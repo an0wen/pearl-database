@@ -40,8 +40,8 @@ class SchemaTests(unittest.TestCase):
     def test_references_and_generated_outputs(self):
         schemas = load_schemas()
         for kind in ('eos', 'thermo'):
-            self.assertEqual(schemas['source']['fields']['unique_id'],
-                             schemas[kind]['fields']['unique_id'])
+            self.assertEqual(schemas['source']['fields']['source_id'],
+                             schemas[kind]['fields']['source_id'])
         self.assertEqual(schemas['eos']['fields']['science.material'],
                          schemas['thermo']['fields']['science.material'])
         with tempfile.TemporaryDirectory() as directory:
@@ -51,7 +51,7 @@ class SchemaTests(unittest.TestCase):
             for kind, schema in schemas.items():
                 path = root / schema['template_file']
                 data = tomllib.loads(path.read_text())
-                self.assertEqual(data['unique_id'], 'template2026')
+                self.assertEqual(data['source_id'], 'template2026')
                 for line in path.read_text().splitlines():
                     if line and not line.startswith(('#', '[')):
                         self.assertIn(' | Unit: ', line)

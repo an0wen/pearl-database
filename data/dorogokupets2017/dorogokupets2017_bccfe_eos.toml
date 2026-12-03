@@ -1,4 +1,4 @@
-unique_id = "dorogokupets2017"  # Unique identifier as defined in the *_source.toml, e.g. "miozzi2020"
+source_id = "dorogokupets2017"  # Unique identifier as defined in the *_source.toml, e.g. "miozzi2020"
 
 [science]
 material = "iron"
