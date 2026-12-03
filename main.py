@@ -10,7 +10,7 @@ def main():
     print()
 
     print("Available formulas:")
-    print(db.unique("formula"))
+    print(db.unique("science_formula"))
 
     print()
 
