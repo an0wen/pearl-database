@@ -10,6 +10,7 @@ method = "AIMD"
 [description]
 type = "fit"
 cold_type = "bm3"
+representation = "pvt"
 thermal_exist = true
 thermal_type = "linear-in-T + quadratic-in-compression"
 

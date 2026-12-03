@@ -24,17 +24,18 @@ max_t = 0.0
 [parameters]
 T_0 = 0.0
 V_0 = 4.28575e-6 # m^3/mol
+molar_mass = 55.845e-3 # kg/mol, same iron molar mass as the thermo conversion
 P_0 = 234.4e9 # Pa
 K_0 = 1145.7e9 # Pa, isothermal bulk modulus at P_0
 dK_0 = 3.6e9 # Pa
-# The paper's dimensionless c_0 and c_2 use the schema keys b_0 and b_2.
-b_0 = 3.19
-db_0 = 0.08
-b_2 = -2.40
-db_2 = 0.05
+# Dimensionless AP2 coefficients as reported in Eq. (5).
+c_0 = 3.19
+dc_0 = 0.08
+c_2 = -2.40
+dc_2 = 0.05
 
 [equations]
-cold_pressure = "P(V) = P_0 + 3*K_0*X^(-5)*(1-X)*(1+b_2*X*(1-X))*exp(b_0*(1-X)); X = (V/V_0)^(1/3)"
+cold_pressure = "P(V) = P_0 + 3*K_0*X^(-5)*(1-X)*(1+c_2*X*(1-X))*exp(c_0*(1-X)); X = (V/V_0)^(1/3)"
 
 [validation]
 notes = "Section 3.1, Eq. (5). The authors report volume residuals below 1.1% over the fit interval."

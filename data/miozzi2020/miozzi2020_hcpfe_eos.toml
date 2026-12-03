@@ -11,6 +11,7 @@ method = "DAC"
 [description]
 type = "fit"
 cold_type = "bm3"
+representation = "pvt"
 thermal_exist = true
 thermal_type = "debye"
 
@@ -25,6 +26,7 @@ max_rho = 12e3
 [parameters]
 V_0 = 22.80
 dV_0 = 2
+molar_mass = 55.845e-3 # kg/mol, same iron molar mass as the thermo conversion
 rho_0 = 8.7
 drho_0 = 0.8
 K_0 = 129
