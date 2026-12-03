@@ -4,18 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contribute data | EOS Database</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="form.js" defer></script>
+  <style><!-- FORM_STYLE --></style>
 </head>
 <body>
   <main>
-    <a href="../">EOS Database documentation</a>
-    <h1>Contribute data</h1>
-    <p>Choose an entry type and download its TOML. Submit it through Google Forms or by email, along with any accompanying data files or Python scripts.</p>
+    <a href="../data_format/reference.html">PEARL Documentation: Data file reference format</a>
+    <h1>PEARL entry generation</h1>
+    <p>Use this form to create entries for the PEARL Database. After filling the fields, click on "Generate and download" to download the TOML files that contain all necessary information for the database. <br><br> Submit these files, along with any data file or python script, using the <a href="">PEARL entry submission</a>, or by email to <a href="https://pearl-database-demo.onrender.com/team/">one of the team members</a>.</p>
     <p id="load-status" role="status">Loading forms…</p>
     <div id="tabs" role="tablist" aria-label="Entry type"></div>
     <div id="panels"></div>
     <noscript>Enable JavaScript to use the TOML generator.</noscript>
   </main>
+  <script id="form-schemas" type="application/json"><!-- FORM_SCHEMAS --></script>
+  <script><!-- FORM_SCRIPT --></script>
 </body>
 </html>

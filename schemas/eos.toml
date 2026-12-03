@@ -197,7 +197,7 @@ example = "bm3"
 type = "boolean"
 description = "Whether the EOS includes a thermal component."
 unit = "—"
-required = true
+required = false
 example = true
 
 [fields."description.thermal_type"]

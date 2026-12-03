@@ -23,23 +23,37 @@ function control(type) {
   return type === "string" ? element("textarea", "", {rows: "1"}) : element("input");
 }
 
+function helpTooltip(label, description, id) {
+  const help = element("span", "", {class: "help"});
+  const button = element("button", "?", {
+    type: "button", "aria-label": `Help for ${label}`, "aria-describedby": id
+  });
+  button.addEventListener("click", event => event.stopPropagation());
+  help.append(button, element("span", description, {id, role: "tooltip"}));
+  return help;
+}
+
+function isWideField(label) {
+  return /(?:^|[._\s])(?:notes|status)$/i.test(label);
+}
+
 function labeled(label, input, metadata = {}) {
-  const field = element("div", "", {class: "field"});
+  const wide = isWideField(label);
+  const field = element("div", "", {class: wide ? "field field-wide" : "field"});
+  const captionGroup = element("div", "", {class: "field-caption"});
   input.id = `field-${++nextId}`;
-  field.append(element("label", label, {for: input.id}));
+  const caption = element("label", label, {for: input.id});
+  if (metadata.required) {
+    caption.append(element("span", " *", {class: "required", "aria-hidden": "true"}));
+  }
+  captionGroup.append(caption);
   if (metadata.unit && !["-", "—"].includes(metadata.unit)) {
-    field.append(element("span", ` (${metadata.unit})`, {class: "unit"}));
+    captionGroup.append(element("span", ` (${metadata.unit})`, {class: "unit"}));
   }
   if (metadata.description) {
-    const help = element("span", "", {class: "help"});
-    const id = `${input.id}-help`;
-    const button = element("button", "?", {
-      type: "button", "aria-label": `Help for ${label}`, "aria-describedby": id
-    });
-    help.append(button, element("span", metadata.description, {id, role: "tooltip"}));
-    field.append(help);
+    captionGroup.append(helpTooltip(label, metadata.description, `${input.id}-help`));
   }
-  field.append(input);
+  field.append(captionGroup, input);
   return field;
 }
 
@@ -90,7 +104,7 @@ function definedField(path, definition) {
   const label = path.split(".").at(-1);
   const first = control(definition.type);
   if (definition.required) first.setAttribute("aria-required", "true");
-  const field = labeled(definition.required ? `${label} *` : label, first, definition);
+  const field = labeled(label, first, definition);
   const inputs = [first];
   const list = element("input", "", {type: "checkbox"});
   if (definition.allow_list) {
@@ -116,7 +130,7 @@ function definedField(path, definition) {
     extra.hidden = true;
     field.append(toggle, extra, add);
   }
-  return {path, field, read() {
+  return {path, field, input: first, read() {
     const active = list.checked ? inputs : [first];
     if (!definition.required && active.every(input => !input.value.trim())) return undefined;
     const values = active.map(input => readControl(input, definition.type, true));
@@ -140,10 +154,12 @@ function expandable(section, names, readFields) {
       value = control(type.value === "array" ? "string" : type.value);
       valueField?.remove();
       valueField = labeled(type.value === "array" ? "List (e.g. [1, 2])" : "Value", value);
+      valueField.classList.toggle("field-wide", isWideField(name.value));
       row.insertBefore(valueField, remove);
     }
     const remove = element("button", "Remove", {type: "button"});
     const entry = {
+      section,
       get path() { return `${section}.${name.value}`; },
       read() {
         name.setCustomValidity("");
@@ -174,6 +190,9 @@ function expandable(section, names, readFields) {
       add.focus();
     });
     type.addEventListener("change", updateValue);
+    name.addEventListener("change", () => {
+      valueField.classList.toggle("field-wide", isWideField(name.value));
+    });
     row.append(labeled("Field name", name), labeled("Value type", type), remove);
     updateValue();
     rows.append(row);
@@ -184,7 +203,7 @@ function expandable(section, names, readFields) {
   return container;
 }
 
-function serialize(fields) {
+function serialize(fields, sectionDefinitions = {}) {
   const values = new Map();
   for (const entry of fields) {
     const value = entry.read();
@@ -195,12 +214,29 @@ function serialize(fields) {
       entry.name.setCustomValidity("Choose a field that does not duplicate or overlap another field.");
       throw entry.name;
     }
-    values.set(path, value);
+    values.set(path, {value, section: entry.section});
   }
-  return [...values].map(([path, value]) => {
-    const key = path.split(".").map(part => /^[a-zA-Z0-9_-]+$/.test(part) ? part : quoted(part));
-    return `${key.join(".")} = ${value}\n`;
-  }).join("");
+  const tables = new Map([["", []]]);
+  for (const [path, {value, section: declaredSection}] of values) {
+    // A dotted allowed name belongs to its declaring section, e.g. [columns].
+    const section = declaredSection ?? path.split(".").slice(0, -1).join(".");
+    const key = path.slice(section ? section.length + 1 : 0);
+    if (!tables.has(section)) tables.set(section, []);
+    tables.get(section).push(`${tomlKey(key)} = ${value}`);
+  }
+  return [...tables].filter(([, lines]) => lines.length).map(([section, lines]) => {
+    if (!section) return lines.join("\n");
+    const description = sectionDefinitions[section]?.description;
+    return [`[${tomlKey(section)}]`, ...(description ? commentLines(description) : []), ...lines].join("\n");
+  }).join("\n\n") + "\n";
+}
+
+function tomlKey(path) {
+  return path.split(".").map(part => /^[a-zA-Z0-9_-]+$/.test(part) ? part : quoted(part)).join(".");
+}
+
+function commentLines(text) {
+  return text.split(/[\r\n]+/).map(line => `# ${line}`);
 }
 
 function buildForm(kind, schema) {
@@ -208,34 +244,70 @@ function buildForm(kind, schema) {
   form.noValidate = true;
   const fields = [];
   const dynamicFields = [];
+  const timestamp = element("input", "", {type: "checkbox"});
+  const addCreator = element("input", "", {type: "checkbox"});
+  const creator = element("input", "", {type: "text", "aria-label": "Creator name", disabled: ""});
+  addCreator.addEventListener("change", () => { creator.disabled = !addCreator.checked; });
+  const metadata = element("div", "", {class: "file-options"});
+  for (const [text, checkbox] of [["Add timestamp", timestamp], ["Add creator", addCreator]]) {
+    const label = element("label");
+    label.append(checkbox, text);
+    metadata.append(label);
+  }
+  metadata.append(creator);
+  form.append(metadata);
+
+  const fileLabel = kind === "source" ? null : element("input", "", {
+    type: "text", "aria-required": "true"
+  });
   const groups = new Map();
-  const optionalRoot = element("details");
-  optionalRoot.append(element("summary", "Additional details"));
   function group(section) {
     if (!groups.has(section)) {
-      const container = element("details");
-      container.append(element("summary", section.replaceAll("_", " ")));
-      groups.set(section, {container});
+      const details = element("details");
+      const label = section[0].toUpperCase() + section.slice(1).replaceAll("_", " ");
+      const summary = element("summary", label);
+      const definition = schema.sections?.[section];
+      const names = Object.keys(schema.fields)
+        .filter(path => section === "additional_details"
+          ? !path.includes(".") && !schema.fields[path].required
+          : path.startsWith(`${section}.`))
+        .map(path => section === "additional_details" ? path : path.slice(section.length + 1));
+      const description = definition?.description ||
+        [...new Set([...names, ...(definition?.allowed_names || [])])].join(", ");
+      if (description) summary.append(helpTooltip(label, description, `section-help-${++nextId}`));
+      const content = element("div", "", {class: "section-content"});
+      details.append(summary, content);
+      groups.set(section, {details, content});
     }
-    return groups.get(section).container;
+    return groups.get(section);
   }
+  const optionalRoot = group("additional_details");
+  optionalRoot.details.hidden = true;
 
   for (const [path, definition] of Object.entries(schema.fields)) {
     const section = path.split(".").slice(0, -1).join(".");
-    const container = section ? group(section) : definition.required ? form : optionalRoot;
+    const container = section ? group(section).content : definition.required ? form : optionalRoot.content;
     const field = definedField(path, definition);
     fields.push(field);
     container.append(field.field);
-    if (definition.required && section) container.open = true;
+    if (definition.required && section) group(section).details.open = true;
+    if (!section && !definition.required) optionalRoot.details.hidden = false;
+    if (path === "source_id" && fileLabel) {
+      const labelField = labeled("File label", fileLabel, {required: true});
+      const hint = element("div", "Use fewer than 15 characters if possible. Spaces and underscores are excluded.", {
+        class: "hint", id: `${fileLabel.id}-hint`
+      });
+      fileLabel.setAttribute("aria-describedby", hint.id);
+      labelField.append(hint);
+      container.append(labelField);
+    }
   }
   for (const [section, definition] of Object.entries(schema.sections || {})) {
-    const container = group(section);
-    if (definition.description) container.append(element("p", definition.description, {class: "hint"}));
+    const container = group(section).content;
     const names = definition.allowed_names?.filter(name => !Object.hasOwn(schema.fields, `${section}.${name}`));
     if (names?.length) container.append(expandable(section, names, dynamicFields));
   }
-  if (optionalRoot.children.length > 1) form.append(optionalRoot);
-  for (const {container} of groups.values()) form.append(container);
+  for (const {details} of groups.values()) form.append(details);
 
   const actions = element("div", "", {class: "actions"});
   const status = element("p", "", {role: "status"});
@@ -246,7 +318,19 @@ function buildForm(kind, schema) {
     status.textContent = "";
     let contents;
     try {
-      contents = serialize([...fields, ...dynamicFields]);
+      contents = serialize([...fields, ...dynamicFields], schema.sections);
+      if (fileLabel) {
+        fileLabel.setCustomValidity("");
+        if (!fileLabel.value || /[_\s<>:"/\\|?*\x00-\x1f\x7f]/u.test(fileLabel.value)) {
+          fileLabel.setCustomValidity("Enter a file label without spaces, underscores, or filename separators.");
+          throw fileLabel;
+        }
+      }
+      if (addCreator.checked) readControl(creator, "string", true);
+      const header = [];
+      if (timestamp.checked) header.push(`# Timestamp: ${new Date().toISOString()}`);
+      if (addCreator.checked) header.push(...commentLines(`Creator: ${creator.value.trim()}`));
+      if (header.length) contents = `${header.join("\n")}\n\n${contents}`;
     } catch (input) {
       if (!(input instanceof HTMLElement)) throw input;
       const section = input.closest("details");
@@ -258,10 +342,11 @@ function buildForm(kind, schema) {
       return;
     }
     const sourceField = fields.find(field => field.path === "source_id");
-    const source = sourceField?.field.querySelector("textarea")?.value.trim()
+    const source = sourceField?.input.value.trim()
       .replace(/[^a-zA-Z0-9_-]+/g, "_");
     const url = URL.createObjectURL(new Blob([contents], {type: "application/toml"}));
-    const link = element("a", "", {href: url, download: `${source || "submission"}_${kind}.toml`});
+    const label = fileLabel ? `_${fileLabel.value}` : "";
+    const link = element("a", "", {href: url, download: `${source || "submission"}${label}_${kind}.toml`});
     document.body.append(link);
     link.click();
     link.remove();
@@ -272,12 +357,10 @@ function buildForm(kind, schema) {
   return form;
 }
 
-async function load() {
+function load() {
   const status = document.querySelector("#load-status");
   try {
-    const response = await fetch("schemas.json");
-    if (!response.ok) throw new Error("Schema request failed.");
-    const schemas = await response.json();
+    const schemas = JSON.parse(document.querySelector("#form-schemas").textContent);
     const tabs = document.querySelector("#tabs");
     const panels = document.querySelector("#panels");
     const entries = Object.entries(kinds).map(([kind, label]) => {

@@ -34,3 +34,29 @@ textarea { min-height: 3rem; resize: vertical; }
 .actions { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
 .actions button { background: var(--accent); color: white; border-color: var(--accent); padding: .65rem 1rem; font-weight: 650; }
 .error { color: #a12a23; }
+.required { color: #a12a23; }
+.section-content { padding-inline-start: 1rem; }
+.file-options { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+.file-options label { display: inline-flex; align-items: center; gap: .35rem; font-weight: 400; }
+.file-options input[type=checkbox] { display: inline; width: auto; }
+.file-options input[type=text] { width: min(100%, 12rem); }
+.file-options input:disabled { background: #f1f5f3; }
+.help { position: static; }
+.field, summary { position: relative; }
+.help span { inset-inline: 0 auto; max-height: 12rem; overflow: auto; }
+
+.field:not(.field-wide) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .65rem;
+}
+.field-caption { padding-block: .25rem; }
+.field:not(.field-wide) > :is(input, select, textarea) {
+  width: min(100%, 16rem);
+  padding: .25rem .45rem;
+}
+.field:not(.field-wide) > textarea { min-height: 2rem; }
+.field:not(.field-wide) > :nth-child(n + 3) { flex-basis: 100%; }
+.field:not(.field-wide) > button { flex-basis: auto; }
+.row > .field { flex-basis: 100%; }

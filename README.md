@@ -14,49 +14,29 @@ This repository serves 3 purposes:
 - provide users quick access to the available/existing data
 - create a structure that can easily be injected in our *frontend* website
 
-Since this repository is the *backend* for our website, it has more advanced tools intended for more advanced users.
-
 # Contents of the repository
 
-- [data](data/) contains the repository data.
+- [data](data/) contains the data that constitutes the database.
+- [modules](modules/) contains scripts and modules used to handle the database (in `data/`).
+- [output](output/) contains figures and tables generated using the modules.
+- [tests](tests/) contains test scripts, useful when adding new entries to verify it is loaded as intended.
+- [scripts](scripts/) contains standalone scripts used to perform additional checks and build parts of the repository.
 - [docs](docs/) contains the documentation: [https://an0wen.github.io/pearl-database/](https://an0wen.github.io/pearl-database/).
-- [modules](modules/) contains modules used to handle the contents of the database (in `data/`)
-- [output](output/) contains figures and tables generated using the modules
-- [schemas](schemas/) contains reference information on properties of entries
-- [scripts](scripts/) contains standalone scripts used to manipulate the data or perform checks
-- [tests](tests/) contains test scripts, useful when adding new entries to verify it is loaded as intended
+- [schemas](schemas/) contains reference information on properties of entries.
 
 # How to use this database
 
-1. You can navigate the `data` folder to manually navigate through the contents of the database. 
-2. You can use the `EOSdatabase_demo_v*` notebooks to see how to load and manipulate the database.
+1. Navigate the `data` folder to manually navigate through the contents of the database. 
+2. Use the `PEARL_demo_v*` notebooks to see examples of usage.
 
 # How to add more data
 
-To add more data, we recommend using the following workflow:
+To add new entries, there are 3 ways, ordered by preference:
 
-1. **Fork the repository**: it will create a copy of the repository on your github account.
-2. **Use the templates [data/_templates/](data/_templates/) to create a new entry**.
-    - One entry is one folder that corresponds to one peer-reviewed publication (at least accepted, preferably published).
-    - The name of the entry (folder), `[source_id]`, follows the author-year naming convention, with letters a, b, c etc. used when necessary.
-    - Each entry can contain as many thermodynamic tables and EOSs as necessary
-    - Add one `[source_id]_[thermo_label]_thermo.dat` and `[source_id]_[thermo_label]_thermo.toml` file per thermodynamic table. The `*_thermo.dat` file contains ascii tab-separated machine readable thermodynamic data. The `.toml` file contains metadata, i.e. information related to the thermodynamic data.
-    - Contributors are heavily encouraged to provide the raw thermodynamic data, as published by the original authors: `[source_id]_[thermo_label]_thermo_raw.*` (can be any format); and a python script `[source_id]_[thermo_label]_thermo.py` used to convert the raw data into database-readable files. These file will be ignored, but they greatly improve reproducibility.
-3. Once all entries are added, **run tests** to verify that new entries follow the required format:
-    ```
-    python tests/test_load.py
-    python tests/test_schemas.py
-    ```
-4. **Verify fields coverage** by running `python scripts/check_schema_coverage.py`. This verifies that all fields used in the database (including new entries) are defined in the [schemas](schemas/) (and hence the documentation and templates).
-    - If the output is empty, you can proceed.
-    - If the output is not empty, make sure that you intended to create new fields, otherwise try following the existing structure.
-5. **Push the changes** to your github repository.
-    - *If you are new to github*: remember that your computer and your github repo are not synced. You need to "push" your changes manually so they are uploaded on github.
-6. **Make the pull request (PR)**.
-    - *If you are new to github*: once you pushed the changes on your fork, github will detect that you are "ahead" of the database, and will propose to make a "pull request". This will send us a request to implement your changes. After review, the PR will be accepted so the new entries can be added.
-  
-If you don't have a github account, or are worried the learning curve is too steep: **contact us**, and we will be happy to assist you!
-You can contact us by using our [content request form](https://docs.google.com/forms/d/e/1FAIpQLSftstLjyRFI_QHUJcg1xsdBVSfIpkdVIdQBl1ou_xs0jy_R4Q/viewform?usp=header). Leaving your email adress will allow us to follow-up with your request and make it process faster.
+1. **With a Pull Request (PR)**: fork the repository, add new entries (based on templates), verify by running tests, once ready open a PR. The PR will be reviewed and ingested in the database.
+2. **Using the entry generation tool**: go to [https://an0wen.github.io/pearl-database/contribute/](https://an0wen.github.io/pearl-database/contribute/) to generate the TOML files, then submit all files (TOML, data, scripts) to our [](entry submission form) or by email to a [https://pearl-database-demo.onrender.com/team/](team member).
+3. **Using the content request form** (least preferred): if you want to contribute to PEARL but unsure how to proceed, you can send us a [https://docs.google.com/forms/d/e/1FAIpQLSftstLjyRFI_QHUJcg1xsdBVSfIpkdVIdQBl1ou_xs0jy_R4Q/viewform?usp=header](content request), and we will do our best to assist you. Leaving your email adress will allow us to follow-up with your request and make it process faster.
+
 
 # All contributions are welcome
 
