@@ -7,4 +7,4 @@ defined in the PEARL backend.
 .. autosummary::
    :toctree: generated
 
-   modules.EOSDatabase
+   modules.PEARL

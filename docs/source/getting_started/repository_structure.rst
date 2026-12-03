@@ -22,7 +22,7 @@ Source code
 The ``modules/`` directory contains the Python source code that implements
 the PEARL backend.
 
-Its central component is the :class:`EOSDatabase` class, which provides the
+Its central component is the :class:`modules.PEARL` class, which provides the
 main interface for loading, manipulating, searching, plotting, and exporting
 database contents. Additional modules implement specialized functionality,
 such as data loading, plotting routines, validation, or utility functions.
