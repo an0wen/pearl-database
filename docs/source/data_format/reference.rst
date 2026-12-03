@@ -597,7 +597,7 @@ Description of the EOS in terms of type and methodology.
      - Whether the EOS includes a thermal component.
      - boolean
      - —
-     - Yes
+     - No
      - ``true``
    * - ``thermal_type``
      - Thermal model; applicable when thermal_exist is true.
