@@ -11,7 +11,7 @@ method = "Density functional theory (DFT)"
 [description]
 type = "fit"
 cold_type = "HolzapfelAP2"
-representation = "pvt"
+representation = "pvmolt"
 thermal_exist = false
 
 [validity]
@@ -23,7 +23,7 @@ max_t = 0.0
 
 [parameters]
 T_0 = 0.0
-V_0 = 4.28575e-6 # m^3/mol
+Vmol_0 = 4.28575e-6 # m^3/mol
 molar_mass = 55.845e-3 # kg/mol, same iron molar mass as the thermo conversion
 P_0 = 234.4e9 # Pa
 K_0 = 1145.7e9 # Pa, isothermal bulk modulus at P_0

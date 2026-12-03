@@ -24,15 +24,15 @@ min_rho = 8e3
 max_rho = 12e3
 
 [parameters]
-V_0 = 22.80
-dV_0 = 2
+V_0 = 22.80e-30
+dV_0 = 0.02e-30
 molar_mass = 55.845e-3 # kg/mol, same iron molar mass as the thermo conversion
-rho_0 = 8.7
-drho_0 = 0.8
-K_0 = 129
-dK_0 = 6
+rho_0 = 8.7e3
+drho_0 = 0.8e3
+K_0 = 129e9
+dK_0 = 6e9
 K_0_prime = 6.2
-dK_0_prime = 2
+dK_0_prime = 0.2
 T_0 = 300
 gamma_0 = 1.5
 q_debye = 0.8
