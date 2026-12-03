@@ -21,7 +21,8 @@ def load_single_thermo(path_dat: Path) -> pd.DataFrame:
     with open(path_toml, "rb") as f:
         metadata = tomllib.load(f)
 
-    delimiter = metadata.get("data", {}).get("delimiter", r"\s+")
+    # delimiter = metadata.get("data", {}).get("delimiter", r"\s+")
+    delimiter = "\t"
 
     # -----------------------------
     # Read table
@@ -36,6 +37,7 @@ def load_single_thermo(path_dat: Path) -> pd.DataFrame:
     # -----------------------------
     # Add metadata as dataframe columns
     # -----------------------------
+
 
     for section_name, section in metadata.items():
         # save source_id

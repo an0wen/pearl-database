@@ -8,11 +8,12 @@ import matplotlib.colors as mcolors
 from tabulate import tabulate
 from copy import deepcopy
 
+from . import eosbuild
 from . import loader
 from . import plotter
 from . import filterer
 
-class EOSDatabase:
+class PEARL:
 
     def __init__(self, dir_data, verbose=0):
 
@@ -25,6 +26,7 @@ class EOSDatabase:
         self.df_source = loader.load_sources(dir_data, self.verbose)
 
         self.df_eos = loader.load_eos(dir_data, self.verbose)
+        eosbuild.build_eos_functions(self.df_eos)
 
         print(f"All data loaded successfully from {dir_data}.")
 
@@ -109,7 +111,7 @@ class EOSDatabase:
 
     def summary_thermo(self):
 
-        print("EOSDatabase summary thermo")
+        print("PEARL summary thermo")
         print("--------------------------")
         print(f"Rows   : {len(self.df_thermo)}")
         print(f"Columns: {len(self.df_thermo.columns)}")
@@ -185,6 +187,10 @@ class EOSDatabase:
         plotter.plot_thermo_rhopt(self.df_thermo,plt_show)
 
  
+    def plot_rhopt(self, plt_show=True):
+        """Plot thermo data and EOS reference curves on shared axes."""
+        return plotter.plot_rhopt(self, plt_show=plt_show)
+
     def print_species_eos(self):
 
         print("Species in eos database")
@@ -230,7 +236,7 @@ class EOSDatabase:
 
     def summary_eos(self):
 
-        print("EOSDatabase summary eos")
+        print("PEARL summary eos")
         print("-----------------------")
         print(f"Rows   : {len(self.df_eos)}")
         print(f"Columns: {len(self.df_eos.columns)}")
@@ -277,7 +283,7 @@ class EOSDatabase:
     def filter(
         self,
         field,
-        **kwargs) -> "EOSDatabase":
+        **kwargs) -> "PEARL":
         """
         Return filtered copy.
         Expected kwargs:
@@ -294,6 +300,6 @@ class EOSDatabase:
     def __repr__(self):
 
         return (
-            f"EOSDatabase(rows={len(self.df_thermo)}, "
+            f"PEARL(rows={len(self.df_thermo)}, "
             f"columns={len(self.df_thermo.columns)})"
         )

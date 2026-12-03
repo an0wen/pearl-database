@@ -1,3 +1,3 @@
-from .eosdatabase import EOSDatabase
+from .pearl import PEARL
 
-__all__ = ["EOSDatabase"]
+__all__ = ["PEARL"]
