@@ -21,14 +21,14 @@ search, manipulate, plot, and export the database contents.
    :maxdepth: 2
    :caption: Getting started
 
-   getting_started/installation
-   getting_started/repository_structure
-   getting_started/dependencies   
+   getting_started/setting_up
+   getting_started/quickstart   
 
 .. toctree::
    :maxdepth: 2
    :caption: Data format
 
+   data_format/repository_structure
    data_format/reference
 
 .. User Guide pages will be added later.
@@ -64,3 +64,4 @@ search, manipulate, plot, and export the database contents.
    :caption: API reference
 
    api/index
+   api/filter

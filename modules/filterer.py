@@ -14,8 +14,53 @@ Module containing all filtering routines.
 def filter(db_new,field,value=None,logic="equal",keep_empty=False
     ) -> "PEARL":
     """
-    Return filtered copy.
-    """
+    Return a filtered copy of the database.
+
+    The filter applies to both the EOS and thermodynamic tables. The source
+    table keeps the references associated with the retained rows.
+
+    Parameters
+    ----------
+    field : str
+        Column name to filter. It must exist in both tables.
+
+    value : str, optional
+        Text to match against the column values after conversion to strings.
+        Supply a value when calling the method.
+
+    logic : {'equal', 'contains', 'exclude'}, optional
+        Matching rule. ``'equal'`` keeps exact matches and ``'exclude'``
+        drops exact matches. Both are case-sensitive. ``'contains'`` keeps
+        values that match a regular expression, ignoring case.
+        The default is ``'equal'``.
+        
+    keep_empty : bool, optional
+        Also keep rows whose field is detected as missing after conversion
+        to strings. The default is False. Empty strings are treated as text.
+
+    Returns
+    -------
+    PEARL
+        A filtered copy. The original database remains unchanged.
+
+    Examples
+    --------
+    Keep entries whose chemical formula is exactly Fe.
+
+    .. code-block:: python
+
+    db_iron = database.filter(field="science_formula", value="Fe")
+
+    Exclude entries from a specific source in the filtered copy.
+
+    .. code-block:: python
+
+    db_iron = db_iron.filter(
+        field="source_id",
+        value="dorogokupets2017",
+        logic="exclude",
+    )
+    """ 
 
     # Thermo
     if logic=="contains":

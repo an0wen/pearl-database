@@ -285,12 +285,49 @@ class PEARL:
         field,
         **kwargs) -> "PEARL":
         """
-        Return filtered copy.
-        Expected kwargs:
-        - contains=None: string that the field must contain
-        - remove=None: string for things to remove
-        - keep_empty=True: bool, keep fields that are empty
-        """
+        Return a filtered copy of the database.
+
+        The filter applies to both the EOS and thermodynamic tables. The source
+        table keeps the references associated with the retained rows.
+
+        Parameters
+        ----------
+        field : str
+            Column name to filter. It must exist in both tables.
+
+        value : str, optional
+            Text to match against the column values after conversion to strings.
+            Supply a value when calling the method.
+
+        logic : {'equal', 'contains', 'exclude'}, optional
+            Matching rule. ``'equal'`` keeps exact matches and ``'exclude'``
+            drops exact matches. Both are case-sensitive. ``'contains'`` keeps
+            values that match a regular expression, ignoring case.
+            The default is ``'equal'``.
+            
+        keep_empty : bool, optional
+            Also keep rows whose field is detected as missing after conversion
+            to strings. The default is False. Empty strings are treated as text.
+
+        Returns
+        -------
+        PEARL
+            A filtered copy. The original database remains unchanged.
+
+        Examples
+        --------
+        Keep entries whose chemical formula is exactly Fe::
+
+            db_iron = database.filter(field="science_formula", value="Fe")
+
+        Exclude entries from a specific source in the filtered copy::
+
+            db_iron = db_iron.filter(
+                field="source_id",
+                value="dorogokupets2017",
+                logic="exclude",
+            )
+        """ 
 
         db_new = deepcopy(self)
 
