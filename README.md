@@ -26,8 +26,8 @@ This repository serves 3 purposes:
 
 # How to use this database
 
-1. Navigate the `data` folder to manually navigate through the contents of the database. 
-2. Use the `PEARL_demo_v*` notebooks to see examples of usage.
+1. Go to the `data` folder to manually navigate through the contents of the database. 
+2. Check the [PEARL demo notebook](https://github.com/an0wen/pearl-database/blob/main/PEARL_demo.ipynb) to see an example of usage.
 
 # How to add more data
 
