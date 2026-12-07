@@ -81,11 +81,11 @@ The repository includes separate requirement files for different purposes.
 ``requirements-docs.txt``
     Additional packages required to build the documentation.
 
-Further Reading
----------------
+.. Further Reading
+.. ---------------
 
-The following pages describe the repository in more detail:
+.. The following pages describe the repository in more detail:
 
-* :doc:`dependencies`
+.. * :doc:`dependencies`
 
 .. * :doc:`../developer_guide/architecture`
