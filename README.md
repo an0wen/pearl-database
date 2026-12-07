@@ -34,13 +34,15 @@ This repository serves 3 purposes:
 To add new entries, there are 3 ways, ordered by preference:
 
 1. **With a Pull Request (PR)**: fork the repository, add new entries (based on templates), verify by running tests, once ready open a PR. The PR will be reviewed and ingested in the database.
-2. **Using the entry generation tool**: go to [https://an0wen.github.io/pearl-database/contribute/](https://an0wen.github.io/pearl-database/contribute/) to generate the TOML files, then submit all files (TOML, data, scripts) to our [](entry submission form) or by email to a [https://pearl-database-demo.onrender.com/team/](team member).
-3. **Using the content request form** (least preferred): if you want to contribute to PEARL but unsure how to proceed, you can send us a [https://docs.google.com/forms/d/e/1FAIpQLSftstLjyRFI_QHUJcg1xsdBVSfIpkdVIdQBl1ou_xs0jy_R4Q/viewform?usp=header](content request), and we will do our best to assist you. Leaving your email adress will allow us to follow-up with your request and make it process faster.
+2. **Using the entry generation tool**: go to [https://an0wen.github.io/pearl-database/contribute/](https://an0wen.github.io/pearl-database/contribute/) to generate the TOML files, then submit all files (TOML, data, scripts) to our [entry submission form](https://forms.gle/sxzE12YCH5AWrrGr8) or by email to a [team member](https://pearl-database-demo.onrender.com/team/).
+3. **Using the content request form** (least preferred): if you want to contribute to PEARL but unsure how to proceed, you can send us a [content request](https://docs.google.com/forms/d/e/1FAIpQLSftstLjyRFI_QHUJcg1xsdBVSfIpkdVIdQBl1ou_xs0jy_R4Q/viewform?usp=header), and we will do our best to assist you. Leaving your email adress will allow us to follow-up with your request and make the process more efficient.
 
 
 # All contributions are welcome
 
 We welcome all forms of contributions: adding more data, reviewing existing data, adding new features, and overall any improvements to this repository.
+
+See the [contributor guide](CONTRIBUTING.md) for local setup, template generation, documentation builds, and checks to run before opening a pull request.
 
 # Credits
 
